@@ -4,12 +4,12 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
-import { HistoricalComparisonTool } from '@/components/bloom-watch/historical-comparison-tool';
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Map, LineChart, Droplets, Bot } from 'lucide-react';
 import { AnomalyDetectionChart } from '@/components/bloom-watch/anomaly-detection-chart';
 import { GlobalTrendChart } from '@/components/bloom-watch/global-trend-chart';
 import { ClimatePredictionChart } from '@/components/bloom-watch/climate-prediction-chart';
+import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -28,7 +28,7 @@ export default function Home() {
       case 'map':
         return <InteractiveMap onLocationChange={() => {}} />;
       case 'analysis':
-        return <div className="p-4 md:p-6"><HistoricalComparisonTool selectedLocation={null} /></div>;
+        return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
       case 'trends':
         return <div className="p-4 md:p-6"><GlobalTrendChart /></div>;
       case 'climate':
