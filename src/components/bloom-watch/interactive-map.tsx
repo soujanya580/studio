@@ -97,7 +97,7 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
   }
 
   return (
-    <>
+    <div className="relative h-full w-full">
       <div className="absolute top-4 right-4 z-[500] flex gap-2">
          <Select onValueChange={handleLocationChange} defaultValue="global">
           <SelectTrigger className="w-[180px] bg-background/70 backdrop-blur-md">
@@ -115,14 +115,14 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
       </div>
 
        <MapContainer
-        center={[20.5937, 78.9629]}
-        zoom={4}
-        className="relative h-full w-full rounded-lg overflow-hidden border shadow-lg z-10"
+        center={[20, 0]}
+        zoom={2}
+        className="h-full w-full rounded-lg overflow-hidden border shadow-lg z-10"
         scrollWheelZoom={true}
         >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+          attribution='&copy; <a href="https://carto.com/attributions">CARTO</a>'
+          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
         />
         <MapController location={selectedLocation} />
         {filteredData.map((point) => (
@@ -159,6 +159,6 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
           onValueChange={setSelectedYear}
         />
       </div>
-    </>
+    </div>
   );
 }

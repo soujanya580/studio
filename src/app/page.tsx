@@ -12,7 +12,7 @@ const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
   { 
     ssr: false,
-    loading: () => <div className="h-full w-full rounded-lg border shadow-lg bg-muted flex items-center justify-center"><p>Loading Map...</p></div>
+    loading: () => <div className="h-full w-full rounded-lg border shadow-lg bg-card flex items-center justify-center"><p>Loading Map...</p></div>
   }
 );
 
@@ -23,18 +23,19 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen">
       <Header />
-      <main className="flex-1 p-4 md:p-6 overflow-auto">
-        <div className="max-w-7xl mx-auto">
-           <div className="mb-8">
+      <main className="flex-1 p-4 md:p-6 overflow-hidden">
+        <div className="max-w-full mx-auto h-full">
+           <div className="mb-6">
             <h1 className="text-3xl font-bold text-primary font-headline">🌸 BloomWatch Dashboard</h1>
+            <p className="text-muted-foreground">Monitoring global flowering phenology with AI-powered insights.</p>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div className="lg:col-span-2 h-[80vh]">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[calc(100%-68px)]">
+            <div className="lg:col-span-2 h-full">
               <InteractiveMap onLocationChange={setSelectedLocation} />
             </div>
 
-            <div className="space-y-6 overflow-y-auto max-h-[80vh] pr-2">
+            <div className="space-y-6 overflow-y-auto max-h-full pr-2">
               <AICharts />
               <HistoricalComparisonTool selectedLocation={selectedLocation} />
             </div>
