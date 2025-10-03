@@ -105,7 +105,7 @@ export function BloomPredictionChart() {
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border) / 0.5)" />
                     <XAxis type="number" domain={[0, 365]} tickFormatter={(day) => format(addDays(new Date(currentYear, 0, 1), day - 1), 'MMM')} />
                     <YAxis dataKey="location" type="category" width={80} />
-                    <Tooltip content={<CustomTooltip />} />
+                    <Tooltip content={<CustomTooltip />} cursor={{ fill: 'hsl(var(--accent) / 0.2)' }} />
                     <Legend formatter={(value) => <span className="text-muted-foreground">{value}</span>} />
                     <Bar dataKey="peakBloom" name="Peak Bloom Season" fill="hsl(var(--primary) / 0.7)" background={{ fill: 'hsl(var(--secondary))' }} />
                 </BarChart>
