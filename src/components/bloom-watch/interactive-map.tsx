@@ -34,6 +34,9 @@ export function InteractiveMap() {
           <p className="text-sm font-code p-4 bg-muted rounded-md">
             NEXT_PUBLIC_GOOGLE_MAPS_API_KEY="YOUR_API_KEY_HERE"
           </p>
+          <p className="text-sm mt-4">
+            Note: The Google Maps Platform provides a generous free tier. You can get an API key from the Google Cloud Console.
+          </p>
         </CardContent>
       </Card>
     );
@@ -44,8 +47,8 @@ export function InteractiveMap() {
       <APIProvider apiKey={apiKey}>
         <Map
           mapId="bloomwatch-map"
-          defaultCenter={{ lat: 20, lng: 0 }}
-          defaultZoom={2}
+          defaultCenter={{ lat: 20.5937, lng: 78.9629 }}
+          defaultZoom={4}
           gestureHandling={'greedy'}
           disableDefaultUI={true}
           mapTypeId='satellite'

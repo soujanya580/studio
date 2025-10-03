@@ -32,6 +32,12 @@ export const MOCK_BLOOM_DATA = [
   // Australia Wildflowers
   { id: 16, lat: -31.6, lng: 116.0, year: 2018, region: "Western Australia", bloom_intensity: 0.7 },
   { id: 17, lat: -31.6, lng: 116.0, year: 2022, region: "Western Australia", bloom_intensity: 0.78 },
+  
+  // India - Valley of Flowers
+  { id: 18, lat: 30.727, lng: 79.58, year: 2024, region: "Valley of Flowers, India", bloom_intensity: 0.88 },
+  { id: 19, lat: 28.6139, lng: 77.2090, year: 2024, region: "New Delhi, India", bloom_intensity: 0.6 },
+  { id: 20, lat: 19.0760, lng: 72.8777, year: 2024, region: "Mumbai, India", bloom_intensity: 0.5 },
+
 
   // Generic data points for other years
   ...MOCK_YEARS.flatMap(year => [
@@ -39,6 +45,7 @@ export const MOCK_BLOOM_DATA = [
       { id: 200+year, lat: 51.5074, lng: -0.1278, year, region: "Western Europe", bloom_intensity: Math.random() * 0.3 + 0.5 },
       { id: 300+year, lat: -25.2744, lng: 133.7751, year, region: "Australia Central", bloom_intensity: Math.random() * 0.2 + 0.1 },
       { id: 400+year, lat: 20.5937, lng: 78.9629, year, region: "India", bloom_intensity: Math.random() * 0.5 + 0.4 },
+      { id: 500+year, lat: 30.727, lng: 79.58, year, region: "Valley of Flowers, India", bloom_intensity: Math.random() * 0.6 + 0.3 },
   ])
 ];
 
@@ -53,4 +60,21 @@ export const MOCK_REGIONAL_SHIFT = [
   { region: "W. Europe", historical: 115, current: 108 },
   { region: "NE USA", historical: 124, current: 116 },
   { region: "PNW USA", historical: 110, current: 105 },
+];
+
+export const MOCK_CLIMATE_PREDICTION = [
+    { year: '2025', temperature: 1.6, intensity: 68 },
+    { year: '2030', temperature: 1.9, intensity: 72 },
+    { year: '2035', temperature: 2.2, intensity: 75 },
+    { year: '2040', temperature: 2.5, intensity: 78 },
+    { year: '2045', temperature: 2.8, intensity: 80 },
+    { year: '2050', temperature: 3.1, intensity: 81 },
+];
+
+export const MOCK_ANOMALY_DATA = [
+  { date: '2023-04-10', region: 'Kyoto, Japan', 'Actual Bloom Day': 85, 'Predicted Bloom Day': 95, anomaly: -10 },
+  { date: '2023-05-15', region: 'Lisse, Netherlands', 'Actual Bloom Day': 135, 'Predicted Bloom Day': 132, anomaly: 3 },
+  { date: '2023-08-20', region: 'Western Australia', 'Actual Bloom Day': 232, 'Predicted Bloom Day': 240, anomaly: -8 },
+  { date: '2024-03-28', region: 'California, USA', 'Actual Bloom Day': 87, 'Predicted Bloom Day': 88, anomaly: -1 },
+  { date: '2024-07-15', region: 'Valley of Flowers, India', 'Actual Bloom Day': 196, 'Predicted Bloom Day': 205, anomaly: -9 },
 ];
