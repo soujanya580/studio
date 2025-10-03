@@ -1,3 +1,4 @@
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -83,17 +84,25 @@
   }
 }
 
-@keyframes bloom {
-  from {
-    transform: scale(0.5);
-    opacity: 0.5;
-  }
-  to {
-    transform: scale(1);
-    opacity: 1;
-  }
+@keyframes blink-critical {
+  0%, 100% { color: hsl(0 100% 50%); filter: drop-shadow(0 0 5px hsl(0 100% 50%)); }
+  50% { color: hsl(0 100% 70%); filter: drop-shadow(0 0 10px hsl(0 100% 70%)); }
+}
+@keyframes blink-normal {
+  0%, 100% { color: hsl(48 100% 50%); filter: drop-shadow(0 0 4px hsl(48 100% 50%)); }
+  50% { color: hsl(48 100% 70%); filter: drop-shadow(0 0 8px hsl(48 100% 70%)); }
+}
+@keyframes blink-high {
+  0%, 100% { color: hsl(120 100% 50%); filter: drop-shadow(0 0 3px hsl(120 100% 50%)); }
+  50% { color: hsl(120 100% 70%); filter: drop-shadow(0 0 6px hsl(120 100% 70%)); }
 }
 
-.animate-bloom {
-  animation: bloom 1s ease-in-out;
+.animate-blink-critical {
+  animation: blink-critical 0.7s infinite;
+}
+.animate-blink-normal {
+  animation: blink-normal 1.5s infinite;
+}
+.animate-blink-high {
+  animation: blink-high 2s infinite;
 }

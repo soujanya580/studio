@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import { Flower2, LocateFixed } from 'lucide-react';
 import L from 'leaflet';
@@ -12,6 +12,7 @@ import { MOCK_BLOOM_DATA, MOCK_YEARS, LOCATIONS, type Location } from '@/lib/moc
 import { TimelineSlider } from './timeline-slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Button } from '../ui/button';
+import { cn } from '@/lib/utils';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
 
@@ -24,18 +25,23 @@ L.Icon.Default.mergeOptions({
 
 
 const createFlowerIcon = (point: BloomDataPoint) => {
+  const intensity = point.bloom_intensity;
+  let status: 'critical' | 'normal' | 'high' = 'normal';
+  if (intensity < 0.3) {
+    status = 'critical';
+  } else if (intensity >= 0.7) {
+    status = 'high';
+  }
+
   const iconHtml = ReactDOMServer.renderToString(
-    <div
-      className="relative animate-bloom"
-      style={{ animationDelay: `${Math.random() * 0.5}s` }}
-    >
+    <div className="relative">
       <Flower2
-        className="text-white transition-all duration-300"
-        size={12 + point.bloom_intensity * 20}
-        style={{
-          color: `hsl(33, 100%, ${60 + point.bloom_intensity * 30}%)`,
-          filter: `drop-shadow(0 0 5px hsl(33 100% 50%))`,
-        }}
+        className={cn('transition-all duration-300', {
+          'animate-blink-critical': status === 'critical',
+          'animate-blink-normal': status === 'normal',
+          'animate-blink-high': status === 'high',
+        })}
+        size={12 + intensity * 20}
         strokeWidth={1.5}
       />
     </div>
@@ -44,8 +50,8 @@ const createFlowerIcon = (point: BloomDataPoint) => {
   return L.divIcon({
     html: iconHtml,
     className: 'bg-transparent border-none',
-    iconSize: [24 + point.bloom_intensity * 20, 24 + point.bloom_intensity * 20],
-    iconAnchor: [12 + point.bloom_intensity * 10, 12 + point.bloom_intensity * 10],
+    iconSize: [24 + intensity * 20, 24 + intensity * 20],
+    iconAnchor: [12 + intensity * 10, 12 + intensity * 10],
   });
 };
 
