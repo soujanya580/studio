@@ -74,22 +74,39 @@ const MapController = ({ location }: MapControllerProps) => {
 
 const MapLegend = () => {
     const legendItems = [
-      { color: 'hsl(50 90% 60%)', label: 'Early/Low Intensity' },
-      { color: 'hsl(330 90% 70%)', label: 'Normal Intensity' },
-      { color: 'hsl(210 90% 60%)', label: 'High Intensity' },
+      { 
+        color: 'hsl(210 90% 60%)', 
+        label: 'High Intensity Bloom',
+        description: "A vibrant explosion, the planet's peak applause."
+      },
+      { 
+        color: 'hsl(330 90% 70%)', 
+        label: 'Normal Intensity Bloom',
+        description: 'The steady rhythm of the seasons, in full, reliable bloom.'
+      },
+      { 
+        color: 'hsl(50 90% 60%)', 
+        label: 'Early/Low Intensity Bloom',
+        description: "A gentle whisper of color, the promise of what's to come."
+       },
     ];
   
     return (
-      <div className="absolute bottom-20 md:bottom-4 left-4 z-[500] bg-background/70 backdrop-blur-md p-3 rounded-lg border shadow-lg">
-        <h4 className="font-headline text-sm mb-2">Bloom Legend</h4>
-        <div className="space-y-1">
+      <div className="absolute bottom-20 md:bottom-4 left-4 z-[500] bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-lg max-w-xs md:max-w-sm">
+        <h4 className="font-headline text-base mb-3">Bloom Legend</h4>
+        <div className="space-y-3">
           {legendItems.map((item) => (
-            <div key={item.label} className="flex items-center gap-2">
+            <div key={item.label} className="flex items-start gap-3">
               <div
-                className="w-4 h-4 rounded-full"
-                style={{ backgroundColor: item.color, filter: `drop-shadow(0 0 3px ${item.color})` }}
+                className="w-4 h-4 rounded-full mt-1 flex-shrink-0"
+                style={{ backgroundColor: item.color, filter: `drop-shadow(0 0 4px ${item.color})` }}
               ></div>
-              <span className="text-xs text-foreground">{item.label}</span>
+              <div>
+                <span className="font-bold text-sm text-foreground">{item.label}</span>
+                <p className="text-xs text-muted-foreground italic">
+                  {item.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>
