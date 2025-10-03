@@ -4,11 +4,9 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
-import { TrendDashboard } from "@/components/bloom-watch/trend-dashboard";
-import { ClimatePrediction } from "@/components/bloom-watch/climate-prediction";
-import { AnomalyDetection } from "@/components/bloom-watch/anomaly-detection";
 import type { Location } from '@/lib/mock-data';
 import { HistoricalComparisonTool } from '@/components/bloom-watch/historical-comparison-tool';
+import AICharts from '@/components/bloom-watch/ai-charts';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -37,9 +35,7 @@ export default function Home() {
             </div>
 
             <div className="space-y-6 overflow-y-auto max-h-[80vh] pr-2">
-              <TrendDashboard />
-              <ClimatePrediction />
-              <AnomalyDetection />
+              <AICharts />
               <HistoricalComparisonTool selectedLocation={selectedLocation} />
             </div>
           </div>
