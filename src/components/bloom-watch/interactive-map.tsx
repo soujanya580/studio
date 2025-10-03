@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -57,11 +56,11 @@ export default function InteractiveMap() {
   }, [selectedYear]);
 
   return (
-    <div className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg">
+    <>
        <MapContainer         
         center={[20.5937, 78.9629]} 
         zoom={4} 
-        className="h-full w-full"
+        className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg z-10"
         scrollWheelZoom={true}
         >
         <TileLayer
@@ -95,13 +94,13 @@ export default function InteractiveMap() {
           </Marker>
         ))}
       </MapContainer>
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-[1000]">
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-20">
         <TimelineSlider
           years={MOCK_YEARS}
           value={selectedYear}
           onValueChange={setSelectedYear}
         />
       </div>
-    </div>
+    </>
   );
 }
