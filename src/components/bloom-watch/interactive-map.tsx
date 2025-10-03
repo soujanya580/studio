@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import { Flower2, LocateFixed } from 'lucide-react';
+import { Flower, LocateFixed } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
 
@@ -35,8 +35,8 @@ const createFlowerIcon = (point: BloomDataPoint) => {
 
   const iconHtml = ReactDOMServer.renderToString(
     <div className="relative">
-      <Flower2
-        className={cn({
+      <Flower
+        className={cn('animate-bloom', {
           'animate-blink-critical': status === 'critical',
           'animate-blink-normal': status === 'normal',
           'animate-blink-high': status === 'high',
