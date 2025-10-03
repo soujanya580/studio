@@ -26,9 +26,9 @@ L.Icon.Default.mergeOptions({
 
 const createFlowerIcon = (point: BloomDataPoint) => {
   const intensity = point.bloom_intensity;
-  let status: 'critical' | 'normal' | 'high' = 'normal';
-  if (intensity < 0.3) {
-    status = 'critical';
+  let status: 'early' | 'normal' | 'high' = 'normal';
+  if (intensity < 0.4) {
+    status = 'early';
   } else if (intensity >= 0.7) {
     status = 'high';
   }
@@ -37,7 +37,7 @@ const createFlowerIcon = (point: BloomDataPoint) => {
     <div className="relative">
       <Flower
         className={cn('animate-bloom', {
-          'animate-blink-critical': status === 'critical',
+          'animate-blink-early': status === 'early',
           'animate-blink-normal': status === 'normal',
           'animate-blink-high': status === 'high',
         })}

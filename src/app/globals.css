@@ -84,9 +84,9 @@
   }
 }
 
-@keyframes blink-critical {
-  0%, 100% { color: hsl(0 90% 60%); filter: drop-shadow(0 0 8px hsl(0 90% 60%)); }
-  50% { color: hsl(0 90% 80%); filter: drop-shadow(0 0 16px hsl(0 90% 80%)); }
+@keyframes blink-early {
+  0%, 100% { color: hsl(50 90% 60%); filter: drop-shadow(0 0 8px hsl(50 90% 60%)); }
+  50% { color: hsl(50 90% 80%); filter: drop-shadow(0 0 16px hsl(50 90% 80%)); }
 }
 @keyframes blink-normal {
   0%, 100% { color: hsl(330 90% 70%); filter: drop-shadow(0 0 6px hsl(330 90% 70%)); }
@@ -97,8 +97,8 @@
   50% { color: hsl(210 90% 80%); filter: drop-shadow(0 0 10px hsl(210 90% 80%)); }
 }
 
-.animate-blink-critical {
-  animation: blink-critical 0.7s infinite, bloom 1s ease-out;
+.animate-blink-early {
+  animation: blink-early 0.7s infinite, bloom 1s ease-out;
 }
 .animate-blink-normal {
   animation: blink-normal 1.5s infinite, bloom 1s ease-out;
