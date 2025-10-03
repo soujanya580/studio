@@ -5,7 +5,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Map, Bot, BarChart, History } from 'lucide-react';
+import { Map, Bot, BarChart, LayoutDashboard } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 import AICharts from '@/components/bloom-watch/ai-charts';
 import HistoricalComparisonTool from '@/components/bloom-watch/historical-comparison-tool';
@@ -30,7 +30,7 @@ export default function Home() {
         return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
       case 'analysis':
         return <div className="p-4 md:p-6"><AICharts /></div>;
-      case 'historical':
+      case 'dashboard':
         return <div className="p-4 md:p-6"><HistoricalComparisonTool /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
@@ -64,9 +64,9 @@ export default function Home() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('historical')} isActive={activeView === 'historical'} tooltip="Historical Analysis">
-                    <History />
-                    <span>Historical Analysis</span>
+                  <SidebarMenuButton onClick={() => setActiveView('dashboard')} isActive={activeView === 'dashboard'} tooltip="Dashboard">
+                    <LayoutDashboard />
+                    <span>Dashboard</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
