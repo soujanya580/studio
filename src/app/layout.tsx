@@ -3,6 +3,8 @@ import './globals.css';
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/toaster";
 
+import "leaflet/dist/leaflet.css";
+
 export const metadata: Metadata = {
   title: 'BloomWatch',
   description: 'Track global flowering phenology with real-time satellite data and AI-powered insights.',
