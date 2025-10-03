@@ -5,11 +5,9 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Map, LineChart, Droplets, Bot } from 'lucide-react';
-import { AnomalyDetectionChart } from '@/components/bloom-watch/anomaly-detection-chart';
-import { GlobalTrendChart } from '@/components/bloom-watch/global-trend-chart';
-import { ClimatePredictionChart } from '@/components/bloom-watch/climate-prediction-chart';
+import { Map, LineChart, Droplets, Bot, BarChart } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
+import AICharts from '@/components/bloom-watch/ai-charts';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -27,14 +25,10 @@ export default function Home() {
     switch (activeView) {
       case 'map':
         return <InteractiveMap onLocationChange={() => {}} />;
-      case 'analysis':
+      case 'prediction':
         return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
-      case 'trends':
-        return <div className="p-4 md:p-6"><GlobalTrendChart /></div>;
-      case 'climate':
-        return <div className="p-4 md:p-6"><ClimatePredictionChart /></div>;
-      case 'anomalies':
-        return <div className="p-4 md:p-6"><AnomalyDetectionChart /></div>;
+      case 'analysis':
+        return <div className="p-4 md:p-6"><AICharts /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
     }
@@ -55,27 +49,15 @@ export default function Home() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
+                  <SidebarMenuButton onClick={() => setActiveView('prediction')} isActive={activeView === 'prediction'} tooltip="AI Prediction">
                     <Bot />
+                    <span>AI Prediction</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
+                    <BarChart />
                     <span>AI Analysis</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('trends')} isActive={activeView === 'trends'} tooltip="Global Trends">
-                    <LineChart />
-                    <span>Global Trends</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('climate')} isActive={activeView === 'climate'} tooltip="Climate Prediction">
-                    <Droplets />
-                    <span>Climate Prediction</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('anomalies')} isActive={activeView === 'anomalies'} tooltip="Anomalies">
-                    <LineChart />
-                    <span>Anomalies</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
