@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Leaf, WandSparkles } from "lucide-react";
@@ -8,8 +9,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 import { HistoricalComparisonTool } from "../bloom-watch/historical-comparison-tool";
+import type { Location } from "@/lib/mock-data";
 
-export function Header() {
+type HeaderProps = {
+  selectedLocation: Location | null;
+}
+
+export function Header({ selectedLocation }: HeaderProps) {
   return (
     <header className="flex h-16 items-center justify-between gap-4 border-b bg-background/60 px-4 md:px-6 backdrop-blur-sm sticky top-0 z-20">
       <div className="flex items-center gap-2">
@@ -24,7 +30,7 @@ export function Header() {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-screen max-w-md p-4" align="end">
-          <HistoricalComparisonTool />
+          <HistoricalComparisonTool selectedLocation={selectedLocation} />
         </DropdownMenuContent>
       </DropdownMenu>
     </header>

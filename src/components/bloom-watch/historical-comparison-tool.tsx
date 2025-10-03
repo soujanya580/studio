@@ -1,6 +1,7 @@
+
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -31,6 +32,7 @@ import {
 } from "@/ai/flows/historical-bloom-comparison";
 import { useToast } from "@/hooks/use-toast";
 import { Separator } from "../ui/separator";
+import type { Location } from "@/lib/mock-data";
 
 const formSchema = z.object({
   historicalData: z.string().min(10, "Please provide more detailed historical data."),
@@ -38,7 +40,11 @@ const formSchema = z.object({
   analysisFocus: z.string().optional(),
 });
 
-export function HistoricalComparisonTool() {
+type HistoricalComparisonToolProps = {
+  selectedLocation: Location | null;
+};
+
+export function HistoricalComparisonTool({ selectedLocation }: HistoricalComparisonToolProps) {
   const [result, setResult] = useState<HistoricalBloomComparisonOutput | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const { toast } = useToast();
@@ -51,6 +57,24 @@ export function HistoricalComparisonTool() {
       analysisFocus: "Cherry Blossom in Kyoto",
     },
   });
+
+  useEffect(() => {
+    if (selectedLocation) {
+      const historicalYear = 1980 + Math.floor(Math.random() * 20);
+      const currentYear = new Date().getFullYear() - 1;
+      const historicalBloomDay = 90 + Math.floor(Math.random() * 20);
+      const currentBloomDay = historicalBloomDay - 5 - Math.floor(Math.random() * 10);
+      
+      const species = selectedLocation.name === 'Bengaluru, India' ? 'Jacaranda' : 'Native Wildflowers';
+
+      form.reset({
+        historicalData: `{"species": "${species}", "year": ${historicalYear}, "location": "${selectedLocation.name}", "peak_bloom_day_of_year": ${historicalBloomDay}}`,
+        groundTruthData: `{"species": "${species}", "year": ${currentYear}, "location": "${selectedLocation.name}", "peak_bloom_day_of_year": ${currentBloomDay}}`,
+        analysisFocus: `${species} in ${selectedLocation.name}`,
+      });
+    }
+  }, [selectedLocation, form]);
+
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);

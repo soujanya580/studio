@@ -1,12 +1,14 @@
 
 "use client"
 
+import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Header } from "@/components/layout/header";
 import { TrendDashboard } from "@/components/bloom-watch/trend-dashboard";
 import { ClimatePrediction } from "@/components/bloom-watch/climate-prediction";
 import { AnomalyDetection } from "@/components/bloom-watch/anomaly-detection";
+import type { Location } from '@/lib/mock-data';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -18,9 +20,11 @@ const InteractiveMap = dynamic(
 
 
 export default function Home() {
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
+
   return (
     <div className="flex flex-col h-screen">
-      <Header />
+      <Header selectedLocation={selectedLocation} />
       <main className="flex-1 p-4 md:p-6 overflow-auto">
         <Tabs defaultValue="map">
           <TabsList className="mb-4">
@@ -30,7 +34,7 @@ export default function Home() {
             <TabsTrigger value="anomaly">Anomaly Detection</TabsTrigger>
           </TabsList>
           <TabsContent value="map">
-            <InteractiveMap />
+            <InteractiveMap onLocationChange={setSelectedLocation} />
           </TabsContent>
           <TabsContent value="trends">
             <TrendDashboard />

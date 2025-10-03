@@ -1,18 +1,20 @@
+
 "use client";
 
-import { useState, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
-import { Flower2 } from 'lucide-react';
+import { useState, useMemo, useEffect, useRef } from 'react';
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { Flower2, LocateFixed } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { MOCK_BLOOM_DATA, MOCK_YEARS } from '@/lib/mock-data';
+import { MOCK_BLOOM_DATA, MOCK_YEARS, LOCATIONS, type Location } from '@/lib/mock-data';
 import { TimelineSlider } from './timeline-slider';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Button } from '../ui/button';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
 
-// This is required to make leaflet's default icons work correctly with webpack.
 delete (L.Icon.Default.prototype as any)._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
@@ -47,19 +49,68 @@ const createFlowerIcon = (point: BloomDataPoint) => {
   });
 };
 
+type MapControllerProps = {
+  location: Location | null;
+}
 
-export default function InteractiveMap() {
+const MapController = ({ location }: MapControllerProps) => {
+  const map = useMap();
+  useEffect(() => {
+    if (location) {
+      map.flyTo(location.center, location.zoom, {
+        animate: true,
+        duration: 1.5
+      });
+    }
+  }, [location, map]);
+  return null;
+}
+
+type InteractiveMapProps = {
+  onLocationChange: (location: Location | null) => void;
+};
+
+export default function InteractiveMap({ onLocationChange }: InteractiveMapProps) {
   const [selectedYear, setSelectedYear] = useState(MOCK_YEARS[MOCK_YEARS.length - 1]);
-  
+  const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
+
   const filteredData = useMemo(() => {
     return MOCK_BLOOM_DATA.filter((d) => d.year === selectedYear);
   }, [selectedYear]);
 
+  const handleLocationChange = (locationId: string) => {
+    const location = LOCATIONS.find(l => l.id === locationId) || null;
+    setSelectedLocation(location);
+    onLocationChange(location);
+  }
+
+  const handleRecenter = () => {
+    const globalLocation = LOCATIONS.find(l => l.id === 'global') || null;
+    setSelectedLocation(globalLocation);
+    onLocationChange(globalLocation);
+  }
+
   return (
     <>
-       <MapContainer         
-        center={[20.5937, 78.9629]} 
-        zoom={4} 
+      <div className="absolute top-4 right-4 z-[500] flex gap-2">
+         <Select onValueChange={handleLocationChange} defaultValue="global">
+          <SelectTrigger className="w-[180px] bg-background/70 backdrop-blur-md">
+            <SelectValue placeholder="Select a location" />
+          </SelectTrigger>
+          <SelectContent>
+            {LOCATIONS.map(loc => (
+              <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Button variant="outline" size="icon" onClick={handleRecenter} className="bg-background/70 backdrop-blur-md">
+          <LocateFixed className="h-4 w-4" />
+        </Button>
+      </div>
+
+       <MapContainer
+        center={[20.5937, 78.9629]}
+        zoom={4}
         className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg z-10"
         scrollWheelZoom={true}
         >
@@ -67,6 +118,7 @@ export default function InteractiveMap() {
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
+        <MapController location={selectedLocation} />
         {filteredData.map((point) => (
           <Marker
             key={point.id}
@@ -85,7 +137,7 @@ export default function InteractiveMap() {
                   </CardHeader>
                   <CardContent className="p-2 pt-0">
                       <div className="text-sm">
-                          <span className="font-semibold text-primary">Bloom Intensity: </span> 
+                          <span className="font-semibold text-primary">Bloom Intensity: </span>
                           {(point.bloom_intensity * 100).toFixed(0)}%
                       </div>
                   </CardContent>

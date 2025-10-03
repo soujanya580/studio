@@ -1,5 +1,22 @@
+
 // Mock data to simulate preprocessed satellite information.
 // In a real application, this would come from a backend that processes NASA MODIS NDVI data.
+
+export type Location = {
+  id: string;
+  name: string;
+  center: [number, number];
+  zoom: number;
+}
+
+export const LOCATIONS: Location[] = [
+  { id: 'global', name: 'Global', center: [20, 0], zoom: 2 },
+  { id: 'india', name: 'India', center: [20.5937, 78.9629], zoom: 5 },
+  { id: 'bengaluru', name: 'Bengaluru, India', center: [12.9716, 77.5946], zoom: 12 },
+  { id: 'kyoto', name: 'Kyoto, Japan', center: [35.0116, 135.7681], zoom: 11 },
+  { id: 'california', name: 'California, USA', center: [36.7783, -119.4179], zoom: 6 },
+  { id: 'netherlands', name: 'Netherlands', center: [52.1326, 5.2913], zoom: 8 },
+]
 
 export const MOCK_YEARS = Array.from({ length: 15 }, (_, i) => 2010 + i);
 
@@ -33,10 +50,11 @@ export const MOCK_BLOOM_DATA = [
   { id: 16, lat: -31.6, lng: 116.0, year: 2018, region: "Western Australia", bloom_intensity: 0.7 },
   { id: 17, lat: -31.6, lng: 116.0, year: 2022, region: "Western Australia", bloom_intensity: 0.78 },
   
-  // India - Valley of Flowers
+  // India - Valley of Flowers & more
   { id: 18, lat: 30.727, lng: 79.58, year: 2024, region: "Valley of Flowers, India", bloom_intensity: 0.88 },
   { id: 19, lat: 28.6139, lng: 77.2090, year: 2024, region: "New Delhi, India", bloom_intensity: 0.6 },
   { id: 20, lat: 19.0760, lng: 72.8777, year: 2024, region: "Mumbai, India", bloom_intensity: 0.5 },
+  { id: 21, lat: 12.9716, lng: 77.5946, year: 2024, region: "Bengaluru, India", bloom_intensity: 0.85 },
 
 
   // Generic data points for other years
@@ -46,6 +64,7 @@ export const MOCK_BLOOM_DATA = [
       { id: 300+year, lat: -25.2744, lng: 133.7751, year, region: "Australia Central", bloom_intensity: Math.random() * 0.2 + 0.1 },
       { id: 400+year, lat: 20.5937, lng: 78.9629, year, region: "India", bloom_intensity: Math.random() * 0.5 + 0.4 },
       { id: 500+year, lat: 30.727, lng: 79.58, year, region: "Valley of Flowers, India", bloom_intensity: Math.random() * 0.6 + 0.3 },
+      { id: 600+year, lat: 12.9716, lng: 77.5946, year: year, region: "Bengaluru, India", bloom_intensity: Math.random() * 0.5 + 0.4 },
   ])
 ];
 
@@ -60,6 +79,7 @@ export const MOCK_REGIONAL_SHIFT = [
   { region: "W. Europe", historical: 115, current: 108 },
   { region: "NE USA", historical: 124, current: 116 },
   { region: "PNW USA", historical: 110, current: 105 },
+  { region: "India", historical: 85, current: 78 },
 ];
 
 export const MOCK_CLIMATE_PREDICTION = [
@@ -77,4 +97,5 @@ export const MOCK_ANOMALY_DATA = [
   { date: '2023-08-20', region: 'Western Australia', 'Actual Bloom Day': 232, 'Predicted Bloom Day': 240, anomaly: -8 },
   { date: '2024-03-28', region: 'California, USA', 'Actual Bloom Day': 87, 'Predicted Bloom Day': 88, anomaly: -1 },
   { date: '2024-07-15', region: 'Valley of Flowers, India', 'Actual Bloom Day': 196, 'Predicted Bloom Day': 205, anomaly: -9 },
+  { date: '2024-03-15', region: 'Bengaluru, India', 'Actual Bloom Day': 74, 'Predicted Bloom Day': 82, anomaly: -8 },
 ];
