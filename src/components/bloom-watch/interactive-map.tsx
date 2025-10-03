@@ -98,6 +98,7 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
   
   useEffect(() => {
     handleRecenter();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (
