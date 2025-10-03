@@ -117,7 +117,7 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
        <MapContainer
         center={[20.5937, 78.9629]}
         zoom={4}
-        className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg z-10"
+        className="relative h-full w-full rounded-lg overflow-hidden border shadow-lg z-10"
         scrollWheelZoom={true}
         >
         <TileLayer
