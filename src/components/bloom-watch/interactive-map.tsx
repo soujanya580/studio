@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useMemo } from 'react';
-import { TileLayer, Marker, Popup } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { Flower2 } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
@@ -10,7 +10,6 @@ import ReactDOMServer from 'react-dom/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MOCK_BLOOM_DATA, MOCK_YEARS } from '@/lib/mock-data';
 import { TimelineSlider } from './timeline-slider';
-import { Map } from './map';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
 
@@ -59,14 +58,15 @@ export default function InteractiveMap() {
 
   return (
     <div className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg">
-       <Map         center={[20.5937, 78.9629]} 
+       <MapContainer         
+        center={[20.5937, 78.9629]} 
         zoom={4} 
         className="h-full w-full"
         scrollWheelZoom={true}
         >
         <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
         />
         {filteredData.map((point) => (
           <Marker
@@ -94,7 +94,7 @@ export default function InteractiveMap() {
             </Popup>
           </Marker>
         ))}
-      </Map>
+      </MapContainer>
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-[1000]">
         <TimelineSlider
           years={MOCK_YEARS}
