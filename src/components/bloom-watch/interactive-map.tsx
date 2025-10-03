@@ -1,7 +1,8 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import { TileLayer, Marker, Popup } from 'react-leaflet';
 import { Flower2 } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
@@ -9,6 +10,7 @@ import ReactDOMServer from 'react-dom/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MOCK_BLOOM_DATA, MOCK_YEARS } from '@/lib/mock-data';
 import { TimelineSlider } from './timeline-slider';
+import { Map } from './map';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
 
@@ -48,7 +50,7 @@ const createFlowerIcon = (point: BloomDataPoint) => {
 };
 
 
-export function InteractiveMap() {
+export default function InteractiveMap() {
   const [selectedYear, setSelectedYear] = useState(MOCK_YEARS[MOCK_YEARS.length - 1]);
   
   const filteredData = useMemo(() => {
@@ -57,8 +59,7 @@ export function InteractiveMap() {
 
   return (
     <div className="relative h-[65vh] w-full rounded-lg overflow-hidden border shadow-lg">
-       <MapContainer 
-        center={[20.5937, 78.9629]} 
+       <Map         center={[20.5937, 78.9629]} 
         zoom={4} 
         className="h-full w-full"
         scrollWheelZoom={true}
@@ -93,7 +94,7 @@ export function InteractiveMap() {
             </Popup>
           </Marker>
         ))}
-      </MapContainer>
+      </Map>
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-[1000]">
         <TimelineSlider
           years={MOCK_YEARS}

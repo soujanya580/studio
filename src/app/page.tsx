@@ -7,10 +7,9 @@ import { Header } from "@/components/layout/header";
 import { TrendDashboard } from "@/components/bloom-watch/trend-dashboard";
 import { ClimatePrediction } from "@/components/bloom-watch/climate-prediction";
 import { AnomalyDetection } from "@/components/bloom-watch/anomaly-detection";
-import { Skeleton } from '@/components/ui/skeleton';
 
 const InteractiveMap = dynamic(
-  () => import('@/components/bloom-watch/interactive-map').then(mod => mod.InteractiveMap),
+  () => import('@/components/bloom-watch/interactive-map'),
   { 
     ssr: false,
     loading: () => <div className="h-[65vh] w-full rounded-lg border shadow-lg bg-muted flex items-center justify-center"><p>Loading Map...</p></div>
