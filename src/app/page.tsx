@@ -5,9 +5,10 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Map, LineChart, Droplets, Bot, BarChart } from 'lucide-react';
+import { Map, Bot, BarChart, History } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 import AICharts from '@/components/bloom-watch/ai-charts';
+import HistoricalComparisonTool from '@/components/bloom-watch/historical-comparison-tool';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -29,6 +30,8 @@ export default function Home() {
         return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
       case 'analysis':
         return <div className="p-4 md:p-6"><AICharts /></div>;
+      case 'historical':
+        return <div className="p-4 md:p-6"><HistoricalComparisonTool /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
     }
@@ -58,6 +61,12 @@ export default function Home() {
                   <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
                     <BarChart />
                     <span>AI Analysis</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton onClick={() => setActiveView('historical')} isActive={activeView === 'historical'} tooltip="Historical Analysis">
+                    <History />
+                    <span>Historical Analysis</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
