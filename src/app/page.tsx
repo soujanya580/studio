@@ -5,7 +5,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Map, Bot, BarChart, LayoutDashboard } from 'lucide-react';
+import { Map, Bot, LayoutDashboard, BarChart } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 import AICharts from '@/components/bloom-watch/ai-charts';
 import HistoricalComparisonTool from '@/components/bloom-watch/historical-comparison-tool';
@@ -28,9 +28,9 @@ export default function Home() {
         return <InteractiveMap onLocationChange={() => {}} />;
       case 'prediction':
         return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
-      case 'analysis':
-        return <div className="p-4 md:p-6"><AICharts /></div>;
       case 'dashboard':
+        return <div className="p-4 md:p-6"><AICharts /></div>;
+      case 'analysis':
         return <div className="p-4 md:p-6"><HistoricalComparisonTool /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
@@ -58,15 +58,15 @@ export default function Home() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
-                    <BarChart />
-                    <span>AI Analysis</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
                   <SidebarMenuButton onClick={() => setActiveView('dashboard')} isActive={activeView === 'dashboard'} tooltip="Dashboard">
                     <LayoutDashboard />
                     <span>Dashboard</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
+                    <BarChart />
+                    <span>AI Analysis</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
