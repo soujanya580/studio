@@ -8,7 +8,7 @@ import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent,
 import { Map, Bot, LayoutDashboard, BarChart } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 import AICharts from '@/components/bloom-watch/ai-charts';
-import { AnomalyDetectionChart } from '@/components/bloom-watch/anomaly-detection-chart';
+import { AnalysisDashboard } from '@/components/bloom-watch/analysis-dashboard';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -31,7 +31,7 @@ export default function Home() {
       case 'dashboard':
         return <div className="p-4 md:p-6"><AICharts /></div>;
       case 'analysis':
-        return <div className="p-4 md:p-6"><AnomalyDetectionChart /></div>;
+        return <div className="p-4 md:p-6"><AnalysisDashboard /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
     }

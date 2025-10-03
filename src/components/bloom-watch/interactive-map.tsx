@@ -72,6 +72,31 @@ const MapController = ({ location }: MapControllerProps) => {
   return null;
 }
 
+const MapLegend = () => {
+    const legendItems = [
+      { color: 'hsl(50 90% 60%)', label: 'Early/Low Intensity' },
+      { color: 'hsl(330 90% 70%)', label: 'Normal Intensity' },
+      { color: 'hsl(210 90% 60%)', label: 'High Intensity' },
+    ];
+  
+    return (
+      <div className="absolute bottom-20 md:bottom-4 left-4 z-[500] bg-background/70 backdrop-blur-md p-3 rounded-lg border shadow-lg">
+        <h4 className="font-headline text-sm mb-2">Bloom Legend</h4>
+        <div className="space-y-1">
+          {legendItems.map((item) => (
+            <div key={item.label} className="flex items-center gap-2">
+              <div
+                className="w-4 h-4 rounded-full"
+                style={{ backgroundColor: item.color, filter: `drop-shadow(0 0 3px ${item.color})` }}
+              ></div>
+              <span className="text-xs text-foreground">{item.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+};
+
 type InteractiveMapProps = {
   onLocationChange: (location: Location | null) => void;
 };
@@ -156,6 +181,7 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
             </Popup>
           </Marker>
         ))}
+        <MapLegend />
       </MapContainer>
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-20">
         <TimelineSlider
