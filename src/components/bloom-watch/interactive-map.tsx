@@ -9,7 +9,6 @@ import ReactDOMServer from 'react-dom/server';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MOCK_BLOOM_DATA, MOCK_YEARS } from '@/lib/mock-data';
 import { TimelineSlider } from './timeline-slider';
-import { Button } from '@/components/ui/button';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
 
