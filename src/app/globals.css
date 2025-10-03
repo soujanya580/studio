@@ -85,24 +85,24 @@
 }
 
 @keyframes blink-critical {
-  0%, 100% { color: hsl(0 90% 60%); filter: drop-shadow(0 0 5px hsl(0 90% 60%)); }
-  50% { color: hsl(0 90% 80%); filter: drop-shadow(0 0 10px hsl(0 90% 80%)); }
+  0%, 100% { color: hsl(0 90% 60%); filter: drop-shadow(0 0 8px hsl(0 90% 60%)); }
+  50% { color: hsl(0 90% 80%); filter: drop-shadow(0 0 16px hsl(0 90% 80%)); }
 }
 @keyframes blink-normal {
-  0%, 100% { color: hsl(330 90% 70%); filter: drop-shadow(0 0 4px hsl(330 90% 70%)); }
-  50% { color: hsl(330 90% 85%); filter: drop-shadow(0 0 8px hsl(330 90% 85%)); }
+  0%, 100% { color: hsl(330 90% 70%); filter: drop-shadow(0 0 6px hsl(330 90% 70%)); }
+  50% { color: hsl(330 90% 85%); filter: drop-shadow(0 0 12px hsl(330 90% 85%)); }
 }
 @keyframes blink-high {
-  0%, 100% { color: hsl(210 90% 60%); filter: drop-shadow(0 0 3px hsl(210 90% 60%)); }
-  50% { color: hsl(210 90% 80%); filter: drop-shadow(0 0 6px hsl(210 90% 80%)); }
+  0%, 100% { color: hsl(210 90% 60%); filter: drop-shadow(0 0 5px hsl(210 90% 60%)); }
+  50% { color: hsl(210 90% 80%); filter: drop-shadow(0 0 10px hsl(210 90% 80%)); }
 }
 
 .animate-blink-critical {
-  animation: blink-critical 0.7s infinite;
+  animation: blink-critical 0.7s infinite, bloom 1s ease-out;
 }
 .animate-blink-normal {
-  animation: blink-normal 1.5s infinite;
+  animation: blink-normal 1.5s infinite, bloom 1s ease-out;
 }
 .animate-blink-high {
-  animation: blink-high 2s infinite;
+  animation: blink-high 2s infinite, bloom 1s ease-out;
 }

@@ -36,7 +36,7 @@ const createFlowerIcon = (point: BloomDataPoint) => {
   const iconHtml = ReactDOMServer.renderToString(
     <div className="relative">
       <Flower2
-        className={cn('transition-all duration-300', {
+        className={cn({
           'animate-blink-critical': status === 'critical',
           'animate-blink-normal': status === 'normal',
           'animate-blink-high': status === 'high',
