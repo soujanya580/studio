@@ -94,6 +94,7 @@ const locationsData = {
           flower: 'jasmine',
           bloomingSeason: { start: 75, end: 304 }, // March to October
           description: 'Karnataka is famous for its fragrant jasmine flowers, especially in the Mysore region',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         },
         {
@@ -104,6 +105,7 @@ const locationsData = {
           flower: 'marigold',
           bloomingSeason: 'Year-round' as const,
           description: 'Bengaluru gardens feature vibrant marigolds throughout the year',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'Normal' as const,
         },
         {
@@ -125,6 +127,7 @@ const locationsData = {
           flower: 'lotus',
           bloomingSeason: 'Year-round' as const,
           description: 'Lotus flowers blooming in Kerala\'s backwaters and temples',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         },
         {
@@ -136,7 +139,7 @@ const locationsData = {
           bloomingSeason: { start: 305, end: 59 }, // November to February
           description: 'Rose gardens resting during the summer heat',
           currentStatus: 'blooming' as const,
-          bloomIntensity: 'Low' as const,
+          bloomIntensity: 'Normal' as const,
         },
         {
           id: 'tamilnadu',
@@ -146,6 +149,7 @@ const locationsData = {
           flower: 'jasmine',
           bloomingSeason: 'Year-round' as const,
           description: 'Famous for Madurai jasmine flowers used in traditional ceremonies',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         }
       ]
@@ -164,6 +168,7 @@ const locationsData = {
           flower: 'cherry',
           bloomingSeason: { start: 75, end: 105 }, // March to April
           description: 'Cherry blossoms preparing to bloom in Tokyo parks',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'Normal' as const,
         },
         {
@@ -174,6 +179,7 @@ const locationsData = {
           flower: 'cherry',
           bloomingSeason: { start: 80, end: 100 }, // Late March to Early April
           description: 'Cherry blossoms in full bloom at historic temples',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         }
       ]
@@ -192,6 +198,7 @@ const locationsData = {
           flower: 'tulip',
           bloomingSeason: { start: 91, end: 135 }, // April to May
           description: 'Tulip fields in vibrant colors around Amsterdam',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         }
       ]
@@ -210,6 +217,7 @@ const locationsData = {
           flower: 'sunflower',
           bloomingSeason: { start: 182, end: 243 }, // July to August
           description: 'Sunflower fields preparing for summer bloom',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'Normal' as const,
         },
         {
@@ -220,6 +228,7 @@ const locationsData = {
           flower: 'hibiscus',
           bloomingSeason: 'Year-round' as const,
           description: 'Hibiscus flowers always in bloom',
+          currentStatus: 'blooming' as const,
           bloomIntensity: 'High' as const,
         }
       ]
