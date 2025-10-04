@@ -1,0 +1,150 @@
+'use client'
+
+import { AlertTriangle, Thermometer, Droplets, Wind, Calendar } from 'lucide-react'
+
+const anomalies = [
+  {
+    id: 1,
+    type: 'Temperature Spike',
+    location: 'Bengaluru, India',
+    severity: 'High',
+    value: '38°C',
+    normal: '32°C',
+    date: '2024-03-15',
+    icon: Thermometer,
+    color: 'destructive'
+  },
+  {
+    id: 2,
+    type: 'Unexpected Rainfall',
+    location: 'Karnataka, India',
+    severity: 'Medium',
+    value: '45mm',
+    normal: '15mm',
+    date: '2024-03-14',
+    icon: Droplets,
+    color: 'primary'
+  },
+  {
+    id: 3,
+    type: 'High Winds',
+    location: 'Tokyo, Japan',
+    severity: 'Low',
+    value: '35 km/h',
+    normal: '15 km/h',
+    date: '2024-03-13',
+    icon: Wind,
+    color: 'chart-2'
+  },
+  {
+    id: 4,
+    type: 'Temperature Drop',
+    location: 'Kashmir, India',
+    severity: 'Medium',
+    value: '-2°C',
+    normal: '5°C',
+    date: '2024-03-12',
+    icon: Thermometer,
+    color: 'primary'
+  }
+]
+
+export default function Anomalies() {
+  return (
+    <div className="p-6 h-full">
+      <div className="max-w-6xl mx-auto">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-foreground font-headline">Anomaly Detection</h1>
+          <p className="text-muted-foreground">Detected climate anomalies and unusual patterns</p>
+        </div>
+
+        {/* Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+          <div className="bg-card p-6 rounded-lg shadow border border-border">
+            <div className="flex items-center">
+              <AlertTriangle className="w-8 h-8 text-destructive" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-muted-foreground">Total Anomalies</p>
+                <p className="text-2xl font-bold text-foreground">24</p>
+              </div>
+            </div>
+          </div>
+          <div className="bg-card p-6 rounded-lg shadow border border-border">
+            <div className="flex items-center">
+              <Thermometer className="w-8 h-8 text-yellow-500" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-muted-foreground">Temperature</p>
+                <p className="text-2xl font-bold text-foreground">12</p>
+              </div>
+            </div>
+          </div>
+          <div className="bg-card p-6 rounded-lg shadow border border-border">
+            <div className="flex items-center">
+              <Droplets className="w-8 h-8 text-primary" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-muted-foreground">Rainfall</p>
+                <p className="text-2xl font-bold text-foreground">8</p>
+              </div>
+            </div>
+          </div>
+          <div className="bg-card p-6 rounded-lg shadow border border-border">
+            <div className="flex items-center">
+              <Wind className="w-8 h-8 text-chart-2" />
+              <div className="ml-4">
+                <p className="text-sm font-medium text-muted-foreground">Wind</p>
+                <p className="text-2xl font-bold text-foreground">4</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Anomalies List */}
+        <div className="bg-card rounded-lg shadow border border-border">
+          <div className="p-6 border-b border-border">
+            <h2 className="text-xl font-semibold font-headline">Recent Anomalies</h2>
+          </div>
+          <div className="divide-y divide-border">
+            {anomalies.map((anomaly) => {
+              const Icon = anomaly.icon
+              return (
+                <div key={anomaly.id} className="p-6 hover:bg-secondary">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center space-x-4">
+                      <div className={`p-3 rounded-lg bg-${anomaly.color}/10`}>
+                        <Icon className={`w-6 h-6 text-${anomaly.color}`} />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground">{anomaly.type}</h3>
+                        <p className="text-muted-foreground">{anomaly.location}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="flex items-center space-x-4">
+                        <div>
+                          <span className="text-sm text-muted-foreground">Detected:</span>
+                          <p className="font-medium">{anomaly.value} vs {anomaly.normal}</p>
+                        </div>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
+                          anomaly.severity === 'High' ? 'bg-destructive/20 text-destructive' :
+                          anomaly.severity === 'Medium' ? 'bg-yellow-500/20 text-yellow-500' :
+                          'bg-green-500/20 text-green-500'
+                        }`}>
+                          {anomaly.severity}
+                        </span>
+                        <div className="text-sm text-muted-foreground">
+                          <Calendar className="w-4 h-4 inline mr-1" />
+                          {anomaly.date}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

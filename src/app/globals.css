@@ -11,32 +11,33 @@
     --card-foreground: 210 40% 95%;
     --popover: 220 40% 5%;
     --popover-foreground: 210 40% 95%;
-    --primary: 210 90% 60%;
-    --primary-foreground: 210 30% 10%;
+    --primary: 142 76% 40%;
+    --primary-foreground: 142 20% 95%;
     --secondary: 220 40% 15%;
     --secondary-foreground: 210 40% 95%;
     --muted: 220 40% 15%;
     --muted-foreground: 210 40% 65%;
-    --accent: 190 80% 55%;
-    --accent-foreground: 210 30% 5%;
+    --accent: 48 96% 58%;
+    --accent-foreground: 48 30% 5%;
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 40% 20%;
     --input: 220 40% 20%;
-    --ring: 210 90% 60%;
+    --ring: 142 76% 40%;
     --chart-1: 210 90% 60%;
     --chart-2: 190 80% 55%;
     --chart-3: 220 50% 50%;
     --chart-4: 250 50% 55%;
     --chart-5: 220 30% 40%;
-    --sidebar-background: hsl(220 40% 5% / 0.9);
-    --sidebar-foreground: 210 40% 95%;
-    --sidebar-primary: 210 90% 60%;
-    --sidebar-primary-foreground: 210 30% 10%;
-    --sidebar-accent: 220 40% 15%;
-    --sidebar-accent-foreground: 210 40% 95%;
-    --sidebar-border: 220 40% 20%;
-    --sidebar-ring: 210 90% 60%;
+
+    --sidebar-background: 142 90% 10%;
+    --sidebar-foreground: 142 20% 95%;
+    --sidebar-primary: 142 76% 40%;
+    --sidebar-primary-foreground: 142 20% 95%;
+    --sidebar-accent: 142 80% 15%;
+    --sidebar-accent-foreground: 142 20% 95%;
+    --sidebar-border: 142 80% 15%;
+    --sidebar-ring: 142 76% 40%;
   }
 
   .dark {
@@ -46,32 +47,33 @@
     --card-foreground: 210 40% 95%;
     --popover: 220 40% 5%;
     --popover-foreground: 210 40% 95%;
-    --primary: 210 90% 60%;
-    --primary-foreground: 210 30% 10%;
+    --primary: 142 76% 40%;
+    --primary-foreground: 142 20% 95%;
     --secondary: 220 40% 15%;
     --secondary-foreground: 210 40% 95%;
     --muted: 220 40% 15%;
     --muted-foreground: 210 40% 65%;
-    --accent: 190 80% 55%;
-    --accent-foreground: 210 30% 5%;
+    --accent: 48 96% 58%;
+    --accent-foreground: 48 30% 5%;
     --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 40% 20%;
     --input: 220 40% 20%;
-    --ring: 210 90% 60%;
+    --ring: 142 76% 40%;
     --chart-1: 210 90% 60%;
     --chart-2: 190 80% 55%;
     --chart-3: 220 50% 50%;
     --chart-4: 250 50% 55%;
     --chart-5: 220 30% 40%;
-    --sidebar-background: hsl(220 40% 5% / 0.9);
-    --sidebar-foreground: 210 40% 95%;
-    --sidebar-primary: 210 90% 60%;
-    --sidebar-primary-foreground: 210 30% 10%;
-    --sidebar-accent: 220 40% 15%;
-    --sidebar-accent-foreground: 210 40% 95%;
-    --sidebar-border: 220 40% 20%;
-    --sidebar-ring: 210 90% 60%;
+    
+    --sidebar-background: 142 90% 10%;
+    --sidebar-foreground: 142 20% 95%;
+    --sidebar-primary: 142 76% 40%;
+    --sidebar-primary-foreground: 142 20% 95%;
+    --sidebar-accent: 142 80% 15%;
+    --sidebar-accent-foreground: 142 20% 95%;
+    --sidebar-border: 142 80% 15%;
+    --sidebar-ring: 142 76% 40%;
   }
 }
 
@@ -95,9 +97,29 @@
 }
 
 @layer utilities {
+    .bg-red-100 { @apply bg-destructive/10; }
+    .text-red-800 { @apply text-destructive; }
+    .bg-yellow-100 { @apply bg-accent/10; }
+    .text-yellow-800 { @apply text-accent; }
+    .bg-green-100 { @apply bg-primary/10; }
+    .text-green-800 { @apply text-primary; }
+
     .bg-red-500 { @apply bg-destructive; }
-    .bg-pink-500 { @apply bg-pink-400; }
-    .bg-blue-500 { @apply bg-primary; }
+    .text-red-500 { @apply text-destructive; }
+    .bg-red-100 { @apply bg-destructive/10; }
+    
+    .bg-blue-100 { @apply bg-chart-1/10; }
+    .text-blue-500 { @apply text-chart-1; }
+    .bg-blue-500 { @apply bg-chart-1; }
+    
+    .text-green-500 { @apply text-primary; }
+    .bg-green-500 { @apply bg-primary; }
+
+    .bg-orange-500 { @apply bg-orange-400; } /* Tailwind doesn't have orange-500 by default */
+    .text-orange-500 { @apply text-orange-400; }
+    .bg-orange-100 { @apply bg-orange-400/10; }
+
+    .text-yellow-500 { @apply text-accent; }
 }
 
 @keyframes blink-early {

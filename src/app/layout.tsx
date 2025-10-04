@@ -1,20 +1,23 @@
-import type {Metadata} from 'next';
-import './globals.css';
-import { cn } from "@/lib/utils";
-import { Toaster } from "@/components/ui/toaster";
-
+import type { Metadata } from 'next'
+import { Inter } from 'next/font/google'
+import './globals.css'
+import Sidebar from '@/components/Sidebar'
+import { cn } from '@/lib/utils'
+import { Toaster } from '@/components/ui/toaster'
 import "leaflet/dist/leaflet.css";
 
+const inter = Inter({ subsets: ['latin'] })
+
 export const metadata: Metadata = {
-  title: 'BloomWatch',
-  description: 'Track global flowering phenology with real-time satellite data and AI-powered insights.',
-};
+  title: 'Climate & Flower Bloom Tracker',
+  description: 'Monitor climate patterns and flower blooming seasons worldwide',
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
       <head>
@@ -24,10 +27,15 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Belleza&display=swap" rel="stylesheet" />
         <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap" rel="stylesheet" />
       </head>
-      <body className={cn("font-body antialiased")}>
-        {children}
+      <body className={cn(inter.className, "font-body antialiased")}>
+        <div className="flex h-screen bg-background text-foreground">
+          <Sidebar />
+          <main className="flex-1 overflow-auto">
+            {children}
+          </main>
+        </div>
         <Toaster />
       </body>
     </html>
-  );
+  )
 }

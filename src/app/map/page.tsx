@@ -1,59 +1,130 @@
-'use client';
+'use client'
 
-import { useState, useEffect, useMemo } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import { useState, useEffect } from 'react'
+import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 
-// Fix for default markers
-delete (L.Icon.Default.prototype as any)._getIconUrl;
+// Fix for default markers in react-leaflet
+delete (L.Icon.Default.prototype as any)._getIconUrl
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
   iconUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon.png',
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
-});
+})
 
 // Flower icons with different colors based on blooming status
 const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string) => {
-  const colors = {
-    blooming: 'hsl(var(--primary))',
-    dormant: 'hsl(var(--muted-foreground))',
-    budding: 'hsl(var(--accent))'
-  };
+    const colors = {
+      blooming: 'hsl(var(--primary))',
+      dormant: 'hsl(var(--muted-foreground))',
+      budding: 'hsl(var(--accent))'
+    };
 
   const emojis = {
     rose: '🌹',
     tulip: '🌷',
+    sunflower: '🌻',
     cherry: '🌸',
+    lotus: '🪷',
+    hibiscus: '🌺',
+    lavender: '💜',
+    jasmine: '⭐',
+    marigold: '🟠',
+    champa: '🟡',
     default: '🌼'
   };
 
+  const animationClass = status === 'blooming' ? 'animate-blink-high' : status === 'budding' ? 'animate-blink-normal' : '';
+
   return new L.DivIcon({
     html: `
-      <div class="blinking-flower" style="
-        background-color: ${colors[status]};
-        width: 40px;
-        height: 40px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 20px;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-        border: 3px solid hsl(var(--background));
-      ">
-        ${emojis[flowerType as keyof typeof emojis] || emojis.default}
-      </div>
-    `,
+        <div class="relative flex items-center justify-center">
+          <div 
+            class="absolute ${animationClass}"
+            style="font-size: 32px;"
+          >
+            ${emojis[flowerType as keyof typeof emojis] || emojis.default}
+          </div>
+        </div>
+      `,
     className: 'flower-marker',
-    iconSize: [40, 40],
-    iconAnchor: [20, 40],
+    iconSize: [32, 32],
+    iconAnchor: [16, 32],
   });
-};
+}
 
 // Sample data for different locations
 const locationsData = {
   countries: [
+    {
+      id: 'india',
+      name: 'India',
+      lat: 20.5937,
+      lng: 78.9629,
+      states: [
+        {
+          id: 'karnataka',
+          name: 'Karnataka',
+          lat: 15.3173,
+          lng: 75.7139,
+          flower: 'jasmine',
+          bloomingSeason: 'Year-round (Peak: March-October)',
+          currentStatus: 'blooming' as const,
+          description: 'Karnataka is famous for its fragrant jasmine flowers, especially in the Mysore region'
+        },
+        {
+          id: 'bengaluru',
+          name: 'Bengaluru',
+          lat: 12.9716,
+          lng: 77.5946,
+          flower: 'marigold',
+          bloomingSeason: 'Year-round (Peak: Winter)',
+          currentStatus: 'blooming' as const,
+          description: 'Bengaluru gardens feature vibrant marigolds throughout the year'
+        },
+        {
+          id: 'kashmir',
+          name: 'Kashmir',
+          lat: 34.0837,
+          lng: 74.7973,
+          flower: 'rose',
+          bloomingSeason: 'Summer (May-July)',
+          currentStatus: 'budding' as const,
+          description: 'Roses beginning to bloom in the beautiful valleys of Kashmir'
+        },
+        {
+          id: 'kerala',
+          name: 'Kerala',
+          lat: 10.8505,
+          lng: 76.2711,
+          flower: 'lotus',
+          bloomingSeason: 'Year-round',
+          currentStatus: 'blooming' as const,
+          description: 'Lotus flowers blooming in Kerala\'s backwaters and temples'
+        },
+        {
+          id: 'rajasthan',
+          name: 'Rajasthan',
+          lat: 27.0238,
+          lng: 74.2179,
+          flower: 'rose',
+          bloomingSeason: 'Winter (Nov-Feb)',
+          currentStatus: 'dormant' as const,
+          description: 'Rose gardens resting during the summer heat'
+        },
+        {
+          id: 'tamilnadu',
+          name: 'Tamil Nadu',
+          lat: 11.1271,
+          lng: 78.6569,
+          flower: 'jasmine',
+          bloomingSeason: 'Year-round',
+          currentStatus: 'blooming' as const,
+          description: 'Famous for Madurai jasmine flowers used in traditional ceremonies'
+        }
+      ]
+    },
     {
       id: 'japan',
       name: 'Japan',
@@ -67,7 +138,8 @@ const locationsData = {
           lng: 139.6503,
           flower: 'cherry',
           bloomingSeason: 'Spring (March-April)',
-          currentStatus: 'budding' as const
+          currentStatus: 'budding' as const,
+          description: 'Cherry blossoms preparing to bloom in Tokyo parks'
         },
         {
           id: 'kyoto',
@@ -76,7 +148,8 @@ const locationsData = {
           lng: 135.7681,
           flower: 'cherry',
           bloomingSeason: 'Spring (Late March-Early April)',
-          currentStatus: 'blooming' as const
+          currentStatus: 'blooming' as const,
+          description: 'Cherry blossoms in full bloom at historic temples'
         }
       ]
     },
@@ -93,50 +166,41 @@ const locationsData = {
           lng: 4.9041,
           flower: 'tulip',
           bloomingSeason: 'Spring (April-May)',
-          currentStatus: 'blooming' as const
-        },
-        {
-          id: 'rotterdam',
-          name: 'Rotterdam',
-          lat: 51.9244,
-          lng: 4.4777,
-          flower: 'tulip',
-          bloomingSeason: 'Spring (Mid April)',
-          currentStatus: 'budding' as const
+          currentStatus: 'blooming' as const,
+          description: 'Tulip fields in vibrant colors around Amsterdam'
         }
       ]
     },
     {
-      id: 'india',
-      name: 'India',
-      lat: 20.5937,
-      lng: 78.9629,
+      id: 'usa',
+      name: 'United States',
+      lat: 37.0902,
+      lng: -95.7129,
       states: [
         {
-            id: 'bengaluru',
-            name: 'Bengaluru',
-            lat: 12.9716,
-            lng: 77.5946,
-            flower: 'jacaranda',
-            bloomingSeason: 'Spring (March-May)',
-            currentStatus: 'blooming' as const,
+          id: 'california',
+          name: 'California',
+          lat: 36.7783,
+          lng: -119.4179,
+          flower: 'sunflower',
+          bloomingSeason: 'Summer (July-August)',
+          currentStatus: 'dormant' as const,
+          description: 'Sunflower fields preparing for summer bloom'
         },
         {
-          id: 'kashmir',
-          name: 'Kashmir',
-          lat: 34.0837,
-          lng: 74.7973,
-          flower: 'rose',
-          bloomingSeason: 'Summer (May-July)',
-          currentStatus: 'budding' as const
-        },
+          id: 'hawaii',
+          name: 'Hawaii',
+          lat: 19.8968,
+          lng: -155.5828,
+          flower: 'hibiscus',
+          bloomingSeason: 'Year-round',
+          currentStatus: 'blooming' as const,
+          description: 'Hibiscus flowers always in bloom'
+        }
       ]
     }
-  ].map(country => ({
-    ...country,
-    states: country.states.filter(state => ['tulip', 'cherry', 'rose'].includes(state.flower))
-  }))
-};
+  ]
+}
 
 const ChangeView = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
   const map = useMap();
@@ -146,76 +210,96 @@ const ChangeView = ({ center, zoom }: { center: [number, number]; zoom: number }
   return null;
 };
 
-export default function InteractiveMapPage() {
-  const [isClient, setIsClient] = useState(false);
-  const [selectedCountry, setSelectedCountry] = useState<string>('all');
-  const [selectedState, setSelectedState] = useState<string>('all');
-  const [mapCenter, setMapCenter] = useState<[number, number]>([20, 0]);
-  const [mapZoom, setMapZoom] = useState(2);
+
+export default function FlowerMap() {
+  const [isClient, setIsClient] = useState(false)
+  const [selectedCountry, setSelectedCountry] = useState<string>('india')
+  const [selectedState, setSelectedState] = useState<string>('all')
+  const [mapCenter, setMapCenter] = useState<[number, number]>([20, 78])
+  const [mapZoom, setMapZoom] = useState(4)
 
   useEffect(() => {
-    setIsClient(true);
-  }, []);
+    setIsClient(true)
+  }, [])
 
   const handleCountryChange = (countryId: string) => {
-    setSelectedCountry(countryId);
-    setSelectedState('all');
+    setSelectedCountry(countryId)
+    setSelectedState('all')
     
     if (countryId === 'all') {
-      setMapCenter([20, 0]);
-      setMapZoom(2);
+      setMapCenter([20, 0])
+      setMapZoom(2)
     } else {
-      const country = locationsData.countries.find(c => c.id === countryId);
+      const country = locationsData.countries.find(c => c.id === countryId)
       if (country) {
-        setMapCenter([country.lat, country.lng]);
-        setMapZoom(4);
+        setMapCenter([country.lat, country.lng])
+        setMapZoom(4)
       }
     }
-  };
+  }
 
   const handleStateChange = (stateId: string) => {
-    setSelectedState(stateId);
+    setSelectedState(stateId)
     
     if (stateId !== 'all') {
       const state = locationsData.countries
         .flatMap(country => country.states)
-        .find(s => s.id === stateId);
+        .find(s => s.id === stateId)
       if (state) {
-        setMapCenter([state.lat, state.lng]);
-        setMapZoom(6);
+        setMapCenter([state.lat, state.lng])
+        setMapZoom(8)
       }
     }
-  };
+  }
 
-  const filteredStates = useMemo(() => {
+  const getFilteredStates = () => {
     if (selectedCountry === 'all') {
-      return locationsData.countries.flatMap(country => country.states);
+      return locationsData.countries.flatMap(country => country.states)
     }
-    return locationsData.countries.find(c => c.id === selectedCountry)?.states || [];
-  }, [selectedCountry]);
+    return locationsData.countries.find(c => c.id === selectedCountry)?.states || []
+  }
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'blooming': return 'bg-primary/20 text-primary-foreground border-primary/50';
-      case 'budding': return 'bg-accent/20 text-accent-foreground border-accent/50';
-      case 'dormant': return 'bg-muted/20 text-muted-foreground border-muted/50';
-      default: return 'bg-secondary/20 text-secondary-foreground border-secondary/50';
+      case 'blooming': return 'bg-primary/20 text-primary-foreground border-primary/50'
+      case 'budding': return 'bg-accent/20 text-accent-foreground border-accent/50'
+      case 'dormant': return 'bg-muted/20 text-muted-foreground border-muted/50'
+      default: return 'bg-secondary/20 text-secondary-foreground border-secondary/50'
     }
-  };
+  }
+
+  const getStatusText = (status: string) => {
+    switch (status) {
+      case 'blooming': return 'In Full Bloom 🌸'
+      case 'budding': return 'Starting to Bloom 🌱'
+      case 'dormant': return 'Resting Season 🍂'
+      default: return 'Unknown Status'
+    }
+  }
 
   if (!isClient) {
     return (
       <div className="h-full w-full flex items-center justify-center bg-background">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-muted-foreground">Loading map...</p>
+          <p className="mt-4 text-muted-foreground">Loading flower map...</p>
         </div>
       </div>
-    );
+    )
   }
 
+  const filteredStates = getFilteredStates()
+
   return (
-    <div className="h-screen w-full flex flex-col">
+    <div className="h-full w-full flex flex-col">
+      {/* Header */}
+      <div className="bg-card p-4 shadow-lg z-[1000] border-b border-border">
+        <div className="max-w-6xl mx-auto">
+          <h1 className="text-2xl font-bold text-foreground font-headline">🌺 Global Flower Bloom Map</h1>
+          <p className="text-muted-foreground">Track flower blooming seasons around the world</p>
+        </div>
+      </div>
+
       {/* Controls */}
       <div className="bg-card p-4 shadow-lg z-[1000] border-b border-border">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -263,10 +347,10 @@ export default function InteractiveMapPage() {
             <label className="block text-sm font-medium text-foreground mb-2">
               Blooming Status
             </label>
-            <div className="flex gap-4 text-xs items-center mt-3">
+            <div className="flex flex-wrap gap-3 text-sm items-center mt-3">
               <span className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-primary rounded-full"></span>
-                Blooming
+                In Bloom
               </span>
               <span className="flex items-center gap-2">
                 <span className="w-3 h-3 bg-accent rounded-full"></span>
@@ -288,7 +372,7 @@ export default function InteractiveMapPage() {
           zoom={mapZoom}
           style={{ height: '100%', width: '100%' }}
           scrollWheelZoom={true}
-          className="bg-background"
+           className="bg-background"
         >
           <ChangeView center={mapCenter} zoom={mapZoom} />
           <TileLayer
@@ -303,22 +387,25 @@ export default function InteractiveMapPage() {
               icon={createFlowerIcon(state.currentStatus, state.flower)}
             >
               <Popup>
-                <div className="min-w-[200px] bg-card text-card-foreground">
-                  <h3 className="font-bold text-lg mb-2">{state.name}</h3>
+                <div className="min-w-[250px]">
+                  <h3 className="font-bold text-lg mb-2 text-primary">{state.name}</h3>
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Flower:</span>
-                      <span className="font-medium">{state.flower.charAt(0).toUpperCase() + state.flower.slice(1)}</span>
+                      <span className="text-sm text-muted-foreground">Flower Type:</span>
+                      <span className="font-medium capitalize">{state.flower}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Season:</span>
-                      <span className="font-medium">{state.bloomingSeason}</span>
+                      <span className="text-sm text-muted-foreground">Blooming Season:</span>
+                      <span className="font-medium text-right">{state.bloomingSeason}</span>
                     </div>
                     <div className="flex items-center justify-between">
-                      <span className="text-sm text-muted-foreground">Status:</span>
-                      <span className={`px-2 py-1 rounded-full text-xs font-medium border ${getStatusColor(state.currentStatus)}`}>
-                        {state.currentStatus.charAt(0).toUpperCase() + state.currentStatus.slice(1)}
+                      <span className="text-sm text-muted-foreground">Current Status:</span>
+                      <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(state.currentStatus)}`}>
+                        {getStatusText(state.currentStatus)}
                       </span>
+                    </div>
+                    <div className="mt-3 p-2 bg-secondary rounded">
+                      <p className="text-sm text-muted-foreground">{state.description}</p>
                     </div>
                   </div>
                 </div>
@@ -327,6 +414,23 @@ export default function InteractiveMapPage() {
           ))}
         </MapContainer>
       </div>
+
+      {/* Info Panel */}
+      <div className="bg-card border-t border-border p-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+            <div>
+              <strong>🌍 Total Locations:</strong> {filteredStates.length} flower spots
+            </div>
+            <div>
+              <strong>🌸 Currently Blooming:</strong> {filteredStates.filter(s => s.currentStatus === 'blooming').length} locations
+            </div>
+            <div>
+              <strong>🇮🇳 India Focus:</strong> Karnataka & Bengaluru added with local flowers
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  );
+  )
 }
