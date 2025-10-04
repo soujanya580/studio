@@ -29,8 +29,8 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
     lotus: '🪷',
     hibiscus: '🌺',
     lavender: '💜',
-    jasmine: '⭐',
-    marigold: '🟠',
+    jasmine: '🌼',
+    marigold: '🌼',
     champa: '🟡',
     default: '🌼'
   };
@@ -434,3 +434,5 @@ export default function FlowerMap() {
     </div>
   )
 }
+
+    
