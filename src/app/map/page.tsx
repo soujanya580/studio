@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
@@ -185,11 +185,13 @@ const locationsData = {
 
 const ChangeView = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
   const map = useMap();
-  map.setView(center, zoom);
+  useEffect(() => {
+    map.setView(center, zoom);
+  }, [center, zoom, map]);
   return null;
 };
 
-export default function InteractiveMap() {
+export default function InteractiveMapPage() {
   const [isClient, setIsClient] = useState(false);
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [selectedState, setSelectedState] = useState<string>('all');
@@ -230,12 +232,12 @@ export default function InteractiveMap() {
     }
   };
 
-  const getFilteredStates = () => {
+  const filteredStates = useMemo(() => {
     if (selectedCountry === 'all') {
       return locationsData.countries.flatMap(country => country.states);
     }
     return locationsData.countries.find(c => c.id === selectedCountry)?.states || [];
-  };
+  }, [selectedCountry]);
 
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -257,10 +259,8 @@ export default function InteractiveMap() {
     );
   }
 
-  const filteredStates = getFilteredStates();
-
   return (
-    <div className="h-full w-full flex flex-col">
+    <div className="h-screen w-full flex flex-col">
       {/* Controls */}
       <div className="bg-card p-4 shadow-lg z-[1000] border-b border-border">
         <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-4">
