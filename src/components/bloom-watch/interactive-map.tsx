@@ -1,11 +1,11 @@
+
 "use client";
 
 import { useState, useMemo, useEffect, useRef } from 'react';
-import { Flower, LocateFixed } from 'lucide-react';
+import { LocateFixed } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { MOCK_BLOOM_DATA, MOCK_YEARS, LOCATIONS, type Location } from '@/lib/mock-data';
 import { TimelineSlider } from './timeline-slider';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -13,6 +13,19 @@ import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 
 type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0] & {type?: 'high' | 'normal' | 'early'};
+
+const FlowerIcon = ({ className }: { className?: string }) => (
+    <svg 
+        xmlns="http://www.w3.org/2000/svg" 
+        viewBox="0 0 24 24" 
+        fill="currentColor"
+        className={className}
+    >
+        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+        <path d="M12 17.5c-3.03 0-5.5-2.47-5.5-5.5S8.97 6.5 12 6.5s5.5 2.47 5.5 5.5-2.47 5.5-5.5 5.5zm0-9c-1.93 0-3.5 1.57-3.5 3.5s1.57 3.5 3.5 3.5 3.5-1.57 3.5-3.5-1.57-3.5-3.5-3.5z"/>
+        <path d="M12 5.5c-3.58 0-6.5 2.92-6.5 6.5s2.92 6.5 6.5 6.5 6.5-2.92 6.5-6.5S15.58 5.5 12 5.5zm0 11c-2.48 0-4.5-2.02-4.5-4.5s2.02-4.5 4.5-4.5 4.5 2.02 4.5 4.5-2.02 4.5-4.5 4.5z"/>
+    </svg>
+);
 
 const createFlowerIcon = (point: BloomDataPoint) => {
   const intensity = point.bloom_intensity;
@@ -26,14 +39,16 @@ const createFlowerIcon = (point: BloomDataPoint) => {
 
   const iconHtml = ReactDOMServer.renderToString(
     <div className="relative">
-      <Flower
+      <FlowerIcon
         className={cn('animate-bloom', {
           'animate-blink-early': status === 'early',
           'animate-blink-normal': status === 'normal',
           'animate-blink-high': status === 'high',
         })}
-        size={12 + intensity * 20}
-        strokeWidth={1.5}
+        style={{
+            width: `${12 + intensity * 20}px`,
+            height: `${12 + intensity * 20}px`,
+        }}
       />
     </div>
   );

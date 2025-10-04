@@ -5,11 +5,10 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
 import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
-import { Map, Bot, LayoutDashboard, BarChart } from 'lucide-react';
-import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
+import { Map, LayoutDashboard, ShieldAlert, BarChart3 } from 'lucide-react';
 import AICharts from '@/components/bloom-watch/ai-charts';
-import { AnalysisDashboard } from '@/components/bloom-watch/analysis-dashboard';
-import { cn } from '@/lib/utils';
+import AnomalyDetection from '@/components/bloom-watch/anomaly-detection';
+import ClimateImpact from '@/components/bloom-watch/climate-impact';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -27,12 +26,12 @@ export default function Home() {
     switch (activeView) {
       case 'map':
         return <InteractiveMap onLocationChange={() => {}} />;
-      case 'prediction':
-        return <div className="p-4 md:p-6"><BloomPredictionChart /></div>;
       case 'dashboard':
         return <div className="p-4 md:p-6"><AICharts /></div>;
-      case 'analysis':
-        return <div className="p-4 md:p-6"><AnalysisDashboard /></div>;
+      case 'anomalies':
+        return <div className="p-4 md:p-6"><AnomalyDetection /></div>;
+      case 'impact':
+        return <div className="p-4 md:p-6"><ClimateImpact /></div>;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
     }
@@ -47,15 +46,9 @@ export default function Home() {
             <SidebarContent>
               <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('map')} isActive={activeView === 'map'} tooltip="Map View">
+                  <SidebarMenuButton onClick={() => setActiveView('map')} isActive={activeView === 'map'} tooltip="Map">
                     <Map />
-                    <span>Interactive Map</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('prediction')} isActive={activeView === 'prediction'} tooltip="AI Prediction">
-                    <Bot />
-                    <span>AI Prediction</span>
+                    <span>Map</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -65,18 +58,24 @@ export default function Home() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView('analysis')} isActive={activeView === 'analysis'} tooltip="AI Analysis">
-                    <BarChart />
-                    <span>AI Analysis</span>
+                  <SidebarMenuButton onClick={() => setActiveView('anomalies')} isActive={activeView === 'anomalies'} tooltip="Anomalies">
+                    <ShieldAlert />
+                    <span>Anomalies</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton onClick={() => setActiveView('impact')} isActive={activeView === 'impact'} tooltip="Climate Impact">
+                    <BarChart3 />
+                    <span>Climate Impact</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset className={cn(
-            "flex-1 w-full bg-background",
-            activeView === 'map' ? "h-full" : "h-full overflow-y-auto"
-          )}>
+          <SidebarInset className={
+            "flex-1 w-full bg-background " +
+            (activeView === 'map' ? "h-full" : "h-full overflow-y-auto")
+          }>
              {renderContent()}
           </SidebarInset>
         </div>
