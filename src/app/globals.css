@@ -128,3 +128,7 @@
   background: transparent !important;
   border: none !important;
 }
+
+.blinking-flower {
+  animation: bloom 1.5s infinite;
+}

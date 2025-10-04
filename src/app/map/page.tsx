@@ -24,17 +24,13 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
   const emojis = {
     rose: '🌹',
     tulip: '🌷',
-    sunflower: '🌻',
     cherry: '🌸',
-    lotus: '🪷',
-    hibiscus: '🌺',
-    jacaranda: '🟣',
     default: '🌼'
   };
 
   return new L.DivIcon({
     html: `
-      <div style="
+      <div class="blinking-flower" style="
         background-color: ${colors[status]};
         width: 40px;
         height: 40px;
@@ -117,15 +113,6 @@ const locationsData = {
       lng: 78.9629,
       states: [
         {
-          id: 'karnataka',
-          name: 'Karnataka',
-          lat: 15.3173,
-          lng: 75.7139,
-          flower: 'lotus',
-          bloomingSeason: 'Monsoon (July-September)',
-          currentStatus: 'dormant' as const,
-        },
-        {
             id: 'bengaluru',
             name: 'Bengaluru',
             lat: 12.9716,
@@ -143,44 +130,12 @@ const locationsData = {
           bloomingSeason: 'Summer (May-July)',
           currentStatus: 'budding' as const
         },
-        {
-          id: 'kerala',
-          name: 'Kerala',
-          lat: 10.8505,
-          lng: 76.2711,
-          flower: 'lotus',
-          bloomingSeason: 'Year-round',
-          currentStatus: 'blooming' as const
-        }
-      ]
-    },
-    {
-      id: 'usa',
-      name: 'United States',
-      lat: 37.0902,
-      lng: -95.7129,
-      states: [
-        {
-          id: 'california',
-          name: 'California',
-          lat: 36.7783,
-          lng: -119.4179,
-          flower: 'sunflower',
-          bloomingSeason: 'Summer (July-August)',
-          currentStatus: 'dormant' as const
-        },
-        {
-          id: 'hawaii',
-          name: 'Hawaii',
-          lat: 19.8968,
-          lng: -155.5828,
-          flower: 'hibiscus',
-          bloomingSeason: 'Year-round',
-          currentStatus: 'blooming' as const
-        }
       ]
     }
-  ]
+  ].map(country => ({
+    ...country,
+    states: country.states.filter(state => ['tulip', 'cherry', 'rose'].includes(state.flower))
+  }))
 };
 
 const ChangeView = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
