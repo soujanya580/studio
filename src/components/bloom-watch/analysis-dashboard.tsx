@@ -116,13 +116,14 @@ export const AnalysisDashboard: React.FC = () => {
 
   useEffect(() => {
     runAIAnalysis();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedTimeRange, selectedRegion]);
 
   const getImpactColor = (impact: string) => {
     switch (impact) {
-      case 'high': return 'text-red-500 bg-red-900/20 border-red-500/30';
+      case 'high': return 'text-red-400 bg-red-900/20 border-red-500/30';
       case 'medium': return 'text-amber-400 bg-amber-900/20 border-amber-400/30';
-      case 'low': return 'text-green-500 bg-green-900/20 border-green-500/30';
+      case 'low': return 'text-green-400 bg-green-900/20 border-green-500/30';
       default: return 'text-muted-foreground bg-secondary border-border';
     }
   };
@@ -265,7 +266,7 @@ export const AnalysisDashboard: React.FC = () => {
                         <div 
                           className={`h-3 rounded-full transition-all duration-1000 ${
                             analysis.confidence >= 90 ? 'bg-green-500' :
-                            analysis.confidence >= 80 ? 'bg-amber-500' : 'bg-red-500'
+                            analysis.confidence >= 80 ? 'bg-amber-500' : 'bg-destructive'
                           }`}
                           style={{ width: `${analysis.confidence}%` }}
                         ></div>
