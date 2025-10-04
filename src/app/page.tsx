@@ -27,11 +27,11 @@ export default function Home() {
       case 'map':
         return <InteractiveMap onLocationChange={() => {}} />;
       case 'dashboard':
-        return <div className="p-4 md:p-6"><AICharts /></div>;
+        return <AICharts />;
       case 'anomalies':
-        return <div className="p-4 md:p-6"><AnomalyDetection /></div>;
+        return <AnomalyDetection />;
       case 'impact':
-        return <div className="p-4 md:p-6"><ClimateImpact /></div>;
+        return <ClimateImpact />;
       default:
         return <InteractiveMap onLocationChange={() => {}} />;
     }
@@ -74,7 +74,7 @@ export default function Home() {
           </Sidebar>
           <SidebarInset className={
             "flex-1 w-full bg-background " +
-            (activeView === 'map' ? "h-full" : "h-full overflow-y-auto")
+            (activeView === 'map' ? "h-full" : "h-full overflow-y-auto p-4 md:p-6")
           }>
              {renderContent()}
           </SidebarInset>
