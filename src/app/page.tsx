@@ -9,6 +9,7 @@ import { Map, Bot, LayoutDashboard, BarChart } from 'lucide-react';
 import { BloomPredictionChart } from '@/components/bloom-watch/bloom-prediction-chart';
 import AICharts from '@/components/bloom-watch/ai-charts';
 import { AnalysisDashboard } from '@/components/bloom-watch/analysis-dashboard';
+import { cn } from '@/lib/utils';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -72,7 +73,10 @@ export default function Home() {
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset className="flex-1 w-full h-full overflow-y-auto bg-background">
+          <SidebarInset className={cn(
+            "flex-1 w-full bg-background",
+            activeView === 'map' ? "h-full" : "h-full overflow-y-auto"
+          )}>
              {renderContent()}
           </SidebarInset>
         </div>
