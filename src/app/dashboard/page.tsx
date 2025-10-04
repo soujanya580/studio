@@ -64,6 +64,7 @@ export default function ClimateDashboard() {
   const [selectedLocation, setSelectedLocation] = useState('tokyo')
   const [timeRange, setTimeRange] = useState('30d')
   const [anomalies, setAnomalies] = useState<any[]>([])
+  const [lastUpdated, setLastUpdated] = useState<string>('')
 
   useEffect(() => {
     const data = generateClimateData()
@@ -72,6 +73,7 @@ export default function ClimateDashboard() {
     // Detect anomalies
     const detectedAnomalies = data.filter(item => item.anomaly)
     setAnomalies(detectedAnomalies)
+    setLastUpdated(new Date().toLocaleString())
   }, [])
 
   // Calculate statistics
@@ -118,7 +120,7 @@ export default function ClimateDashboard() {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-foreground">Climate Analysis Dashboard</h1>
+          <h1 className="text-3xl font-bold text-foreground font-headline">Climate Analysis Dashboard</h1>
           <p className="text-muted-foreground">Real-time monitoring and anomaly detection</p>
         </div>
 
@@ -161,7 +163,7 @@ export default function ClimateDashboard() {
               <Clock className="inline w-4 h-4 mr-2" />
               Last Updated
             </label>
-            <p className="text-lg font-semibold">{new Date().toLocaleString()}</p>
+            <p className="text-lg font-semibold">{lastUpdated}</p>
           </div>
         </div>
 
@@ -218,7 +220,7 @@ export default function ClimateDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Temperature Trend */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Temperature Trend</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Temperature Trend</h3>
             <ResponsiveContainer width="100%" height={300}>
               <LineChart data={temperatureData}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -239,7 +241,7 @@ export default function ClimateDashboard() {
 
           {/* Rainfall Analysis */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Rainfall Analysis</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Rainfall Analysis</h3>
             <ResponsiveContainer width="100%" height={300}>
               <BarChart data={rainfallData}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -254,7 +256,7 @@ export default function ClimateDashboard() {
 
           {/* Composite Climate Data */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Composite Climate Data</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Composite Climate Data</h3>
             <ResponsiveContainer width="100%" height={300}>
               <AreaChart data={compositeData}>
                 <CartesianGrid strokeDasharray="3 3" />
@@ -271,7 +273,7 @@ export default function ClimateDashboard() {
 
           {/* Risk Assessment */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Climate Risk Assessment</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Climate Risk Assessment</h3>
             <ResponsiveContainer width="100%" height={300}>
               <RadarChart data={riskData}>
                 <PolarGrid />
@@ -288,7 +290,7 @@ export default function ClimateDashboard() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Anomaly Types */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Anomaly Types</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Anomaly Types</h3>
             <div className="space-y-4">
               {anomalyTypes.map((anomaly, index) => (
                 <div key={anomaly.name} className="flex items-center justify-between p-3 border border-border rounded-lg">
@@ -307,7 +309,7 @@ export default function ClimateDashboard() {
 
           {/* Location Risk Levels */}
           <div className="bg-card p-6 rounded-lg shadow">
-            <h3 className="text-lg font-semibold mb-4">Location Risk Levels</h3>
+            <h3 className="text-lg font-semibold mb-4 font-headline">Location Risk Levels</h3>
             <div className="space-y-4">
               {locations.map(location => (
                 <div key={location.id} className="flex items-center justify-between p-3 border border-border rounded-lg">
@@ -330,7 +332,7 @@ export default function ClimateDashboard() {
 
         {/* Recent Anomalies */}
         <div className="mt-8 bg-card p-6 rounded-lg shadow">
-          <h3 className="text-lg font-semibold mb-4">Recent Anomalies</h3>
+          <h3 className="text-lg font-semibold mb-4 font-headline">Recent Anomalies</h3>
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-border">
               <thead>
