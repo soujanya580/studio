@@ -136,13 +136,13 @@
 }
 
 .animate-blink-early {
-  animation: blink-early 0.7s infinite, bloom 1s ease-out;
+  animation: blink-early 2s infinite, bloom 1s ease-out;
 }
 .animate-blink-normal {
   animation: blink-normal 1.5s infinite, bloom 1s ease-out;
 }
 .animate-blink-high {
-  animation: blink-high 2s infinite, bloom 1s ease-out;
+  animation: blink-high 1s infinite, bloom 1s ease-out;
 }
 
 /* Custom flower marker styles */

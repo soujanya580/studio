@@ -15,7 +15,7 @@ L.Icon.Default.mergeOptions({
 })
 
 // Flower icons with different colors based on blooming status
-const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string) => {
+const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string, intensity?: 'High' | 'Normal' | 'Early') => {
     const colors = {
       blooming: 'hsl(var(--primary))',
       dormant: 'hsl(var(--muted-foreground))',
@@ -36,7 +36,10 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
     default: '🌼'
   };
 
-  const animationClass = status === 'blooming' ? 'animate-blink-high' : status === 'budding' ? 'animate-blink-normal' : '';
+  const animationClass = status === 'blooming' 
+    ? (intensity === 'High' ? 'animate-blink-high' : intensity === 'Normal' ? 'animate-blink-normal' : 'animate-blink-early')
+    : status === 'budding' ? 'animate-blink-early' : '';
+
 
   return new L.DivIcon({
     html: `
@@ -90,7 +93,8 @@ const locationsData = {
           lng: 75.7139,
           flower: 'jasmine',
           bloomingSeason: { start: 75, end: 304 }, // March to October
-          description: 'Karnataka is famous for its fragrant jasmine flowers, especially in the Mysore region'
+          description: 'Karnataka is famous for its fragrant jasmine flowers, especially in the Mysore region',
+          bloomIntensity: 'High' as const,
         },
         {
           id: 'bengaluru',
@@ -98,8 +102,9 @@ const locationsData = {
           lat: 12.9716,
           lng: 77.5946,
           flower: 'marigold',
-          bloomingSeason: 'Year-round',
-          description: 'Bengaluru gardens feature vibrant marigolds throughout the year'
+          bloomingSeason: 'Year-round' as const,
+          description: 'Bengaluru gardens feature vibrant marigolds throughout the year',
+          bloomIntensity: 'Normal' as const,
         },
         {
           id: 'kashmir',
@@ -108,7 +113,9 @@ const locationsData = {
           lng: 74.7973,
           flower: 'rose',
           bloomingSeason: { start: 121, end: 212 }, // May to July
-          description: 'Roses beginning to bloom in the beautiful valleys of Kashmir'
+          description: 'Roses beginning to bloom in the beautiful valleys of Kashmir',
+          currentStatus: 'blooming' as const,
+          bloomIntensity: 'Normal' as const,
         },
         {
           id: 'kerala',
@@ -116,8 +123,9 @@ const locationsData = {
           lat: 10.8505,
           lng: 76.2711,
           flower: 'lotus',
-          bloomingSeason: 'Year-round',
-          description: 'Lotus flowers blooming in Kerala\'s backwaters and temples'
+          bloomingSeason: 'Year-round' as const,
+          description: 'Lotus flowers blooming in Kerala\'s backwaters and temples',
+          bloomIntensity: 'High' as const,
         },
         {
           id: 'rajasthan',
@@ -126,7 +134,9 @@ const locationsData = {
           lng: 74.2179,
           flower: 'rose',
           bloomingSeason: { start: 305, end: 59 }, // November to February
-          description: 'Rose gardens resting during the summer heat'
+          description: 'Rose gardens resting during the summer heat',
+          currentStatus: 'blooming' as const,
+          bloomIntensity: 'Low' as const,
         },
         {
           id: 'tamilnadu',
@@ -134,8 +144,9 @@ const locationsData = {
           lat: 11.1271,
           lng: 78.6569,
           flower: 'jasmine',
-          bloomingSeason: 'Year-round',
-          description: 'Famous for Madurai jasmine flowers used in traditional ceremonies'
+          bloomingSeason: 'Year-round' as const,
+          description: 'Famous for Madurai jasmine flowers used in traditional ceremonies',
+          bloomIntensity: 'High' as const,
         }
       ]
     },
@@ -152,7 +163,8 @@ const locationsData = {
           lng: 139.6503,
           flower: 'cherry',
           bloomingSeason: { start: 75, end: 105 }, // March to April
-          description: 'Cherry blossoms preparing to bloom in Tokyo parks'
+          description: 'Cherry blossoms preparing to bloom in Tokyo parks',
+          bloomIntensity: 'Normal' as const,
         },
         {
           id: 'kyoto',
@@ -161,7 +173,8 @@ const locationsData = {
           lng: 135.7681,
           flower: 'cherry',
           bloomingSeason: { start: 80, end: 100 }, // Late March to Early April
-          description: 'Cherry blossoms in full bloom at historic temples'
+          description: 'Cherry blossoms in full bloom at historic temples',
+          bloomIntensity: 'High' as const,
         }
       ]
     },
@@ -178,7 +191,8 @@ const locationsData = {
           lng: 4.9041,
           flower: 'tulip',
           bloomingSeason: { start: 91, end: 135 }, // April to May
-          description: 'Tulip fields in vibrant colors around Amsterdam'
+          description: 'Tulip fields in vibrant colors around Amsterdam',
+          bloomIntensity: 'High' as const,
         }
       ]
     },
@@ -195,7 +209,8 @@ const locationsData = {
           lng: -119.4179,
           flower: 'sunflower',
           bloomingSeason: { start: 182, end: 243 }, // July to August
-          description: 'Sunflower fields preparing for summer bloom'
+          description: 'Sunflower fields preparing for summer bloom',
+          bloomIntensity: 'Normal' as const,
         },
         {
           id: 'hawaii',
@@ -203,8 +218,9 @@ const locationsData = {
           lat: 19.8968,
           lng: -155.5828,
           flower: 'hibiscus',
-          bloomingSeason: 'Year-round',
-          description: 'Hibiscus flowers always in bloom'
+          bloomingSeason: 'Year-round' as const,
+          description: 'Hibiscus flowers always in bloom',
+          bloomIntensity: 'High' as const,
         }
       ]
     }
@@ -277,9 +293,9 @@ export default function FlowerMap() {
     }
   }
 
-  const getStatusText = (status: string) => {
+  const getStatusText = (status: string, intensity?: string) => {
     switch (status) {
-      case 'blooming': return 'In Full Bloom 🌸'
+      case 'blooming': return intensity ? `${intensity} Bloom 🌸` : 'In Full Bloom 🌸'
       case 'budding': return 'Starting to Bloom 🌱'
       case 'dormant': return 'Resting Season 🍂'
       default: return 'Unknown Status'
@@ -324,7 +340,7 @@ Date(0, 0, season.end).toLocaleString('default', { month: 'long' });
 
   const filteredStates = getFilteredStates().map(state => ({
     ...state,
-    currentStatus: getBloomStatus(state.bloomingSeason)
+    currentStatus: state.currentStatus || getBloomStatus(state.bloomingSeason)
   }));
   const displayedStates = selectedState === 'all' ? filteredStates : filteredStates.filter(s => s.id === selectedState);
 
@@ -423,7 +439,7 @@ Date(0, 0, season.end).toLocaleString('default', { month: 'long' });
             <Marker
               key={state.id}
               position={[state.lat, state.lng]}
-              icon={createFlowerIcon(state.currentStatus, state.flower)}
+              icon={createFlowerIcon(state.currentStatus, state.flower, state.bloomIntensity)}
             >
               <Popup>
                 <div className="min-w-[250px]">
@@ -440,7 +456,7 @@ Date(0, 0, season.end).toLocaleString('default', { month: 'long' });
                     <div className="flex items-center justify-between">
                       <span className="text-sm text-muted-foreground">Current Status:</span>
                       <span className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(state.currentStatus)}`}>
-                        {getStatusText(state.currentStatus)}
+                        {getStatusText(state.currentStatus, state.bloomIntensity)}
                       </span>
                     </div>
                     <div className="mt-3 p-2 bg-secondary rounded">
