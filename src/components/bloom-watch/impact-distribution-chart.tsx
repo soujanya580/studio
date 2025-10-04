@@ -7,9 +7,9 @@ export function ImpactDistributionChart() {
           <h3 className="font-semibold text-card-foreground">Impact Level Distribution</h3>
           <div className="flex items-end justify-between h-32">
             {[
-              { level: 'Critical', count: 3, color: 'bg-red-500', height: 'h-24' },
+              { level: 'Critical', count: 3, color: 'bg-destructive', height: 'h-24' },
               { level: 'High', count: 5, color: 'bg-amber-500', height: 'h-20' },
-              { level: 'Medium', count: 8, color: 'bg-blue-500', height: 'h-16' },
+              { level: 'Medium', count: 8, color: 'bg-primary', height: 'h-16' },
               { level: 'Low', count: 12, color: 'bg-green-500', height: 'h-12' }
             ].map((item) => (
               <div key={item.level} className="flex flex-col items-center">

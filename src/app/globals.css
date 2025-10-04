@@ -19,7 +19,7 @@
     --muted-foreground: 210 40% 65%;
     --accent: 190 80% 55%;
     --accent-foreground: 210 30% 5%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 40% 20%;
     --input: 220 40% 20%;
@@ -54,7 +54,7 @@
     --muted-foreground: 210 40% 65%;
     --accent: 190 80% 55%;
     --accent-foreground: 210 30% 5%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 70% 55%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 40% 20%;
     --input: 220 40% 20%;
@@ -84,6 +84,12 @@
   }
 }
 
+@layer utilities {
+    .bg-red-500 { @apply bg-destructive; }
+    .bg-pink-500 { @apply bg-pink-400; }
+    .bg-blue-500 { @apply bg-primary; }
+}
+
 @keyframes blink-early {
   0%, 100% { color: hsl(50 90% 60%); filter: drop-shadow(0 0 8px hsl(50 90% 60%)); }
   50% { color: hsl(50 90% 80%); filter: drop-shadow(0 0 16px hsl(50 90% 80%)); }
@@ -93,8 +99,8 @@
   50% { color: hsl(330 90% 85%); filter: drop-shadow(0 0 12px hsl(330 90% 85%)); }
 }
 @keyframes blink-high {
-  0%, 100% { color: hsl(210 90% 60%); filter: drop-shadow(0 0 5px hsl(210 90% 60%)); }
-  50% { color: hsl(210 90% 80%); filter: drop-shadow(0 0 10px hsl(210 90% 80%)); }
+  0%, 100% { color: hsl(var(--primary)); filter: drop-shadow(0 0 5px hsl(var(--primary))); }
+  50% { color: hsl(var(--primary) / 0.8); filter: drop-shadow(0 0 10px hsl(var(--primary))); }
 }
 
 .animate-blink-early {

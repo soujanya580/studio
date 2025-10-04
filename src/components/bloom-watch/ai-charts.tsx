@@ -2,11 +2,11 @@
 'use client';
 
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { GlobalTrendChart } from './global-trend-chart';
 import { SpeciesVulnerabilityChart } from './species-vulnerability-chart';
 import { ModelPredictionChart } from './model-prediction-chart';
 import { ImpactDistributionChart } from './impact-distribution-chart';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const AICharts: React.FC = () => {
   return (
