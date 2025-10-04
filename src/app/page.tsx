@@ -72,7 +72,7 @@ export default function Home() {
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset className="flex-1 w-full h-full overflow-y-auto">
+          <SidebarInset className="flex-1 w-full h-full overflow-y-auto bg-background">
              {renderContent()}
           </SidebarInset>
         </div>

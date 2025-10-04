@@ -1,8 +1,6 @@
-
 "use client";
 
-import { useState, useMemo, useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { Flower, LocateFixed } from 'lucide-react';
 import L from 'leaflet';
 import ReactDOMServer from 'react-dom/server';
@@ -14,15 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Button } from '../ui/button';
 import { cn } from '@/lib/utils';
 
-type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0];
-
-delete (L.Icon.Default.prototype as any)._getIconUrl;
-L.Icon.Default.mergeOptions({
-  iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
-  iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
-  shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
-});
-
+type BloomDataPoint = (typeof MOCK_BLOOM_DATA)[0] & {type?: 'high' | 'normal' | 'early'};
 
 const createFlowerIcon = (point: BloomDataPoint) => {
   const intensity = point.bloom_intensity;
@@ -32,6 +22,7 @@ const createFlowerIcon = (point: BloomDataPoint) => {
   } else if (intensity >= 0.7) {
     status = 'high';
   }
+  point.type = status;
 
   const iconHtml = ReactDOMServer.renderToString(
     <div className="relative">
@@ -57,12 +48,12 @@ const createFlowerIcon = (point: BloomDataPoint) => {
 
 type MapControllerProps = {
   location: Location | null;
+  map: L.Map | null;
 }
 
-const MapController = ({ location }: MapControllerProps) => {
-  const map = useMap();
+const MapController = ({ location, map }: MapControllerProps) => {
   useEffect(() => {
-    if (location) {
+    if (location && map) {
       map.flyTo(location.center, location.zoom, {
         animate: true,
         duration: 1.5
@@ -75,7 +66,7 @@ const MapController = ({ location }: MapControllerProps) => {
 const MapLegend = () => {
     const legendItems = [
       { 
-        color: 'hsl(210 90% 60%)', 
+        color: 'hsl(var(--primary))', 
         label: 'High Intensity Bloom',
         description: "A vibrant explosion, the planet's peak applause."
       },
@@ -121,10 +112,77 @@ type InteractiveMapProps = {
 export default function InteractiveMap({ onLocationChange }: InteractiveMapProps) {
   const [selectedYear, setSelectedYear] = useState(MOCK_YEARS[MOCK_YEARS.length - 1]);
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(null);
-
+  const [map, setMap] = useState<L.Map | null>(null);
+  const mapRef = useRef<HTMLDivElement>(null);
+  
   const filteredData = useMemo(() => {
     return MOCK_BLOOM_DATA.filter((d) => d.year === selectedYear);
   }, [selectedYear]);
+
+  useEffect(() => {
+    const initializeMap = async () => {
+      const L = (await import('leaflet')).default;
+      await import('leaflet/dist/leaflet.css');
+
+      delete (L.Icon.Default.prototype as any)._getIconUrl;
+      L.Icon.Default.mergeOptions({
+        iconRetinaUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+        iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+        shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+      });
+      
+      if (mapRef.current && !map) {
+        const leafletMap = L.map(mapRef.current, {
+            center: [20,0],
+            zoom: 2,
+            scrollWheelZoom: true,
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(leafletMap);
+        
+        setMap(leafletMap);
+      }
+    };
+    initializeMap();
+
+    return () => {
+        map?.remove();
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if(!map) return;
+
+    // Clear existing markers
+    map.eachLayer((layer) => {
+        if (layer instanceof L.Marker) {
+            map.removeLayer(layer);
+        }
+    });
+
+    filteredData.forEach((point) => {
+        const marker = L.marker([point.lat, point.lng], { icon: createFlowerIcon(point) }).addTo(map);
+        marker.bindPopup(() => {
+            const container = document.createElement('div');
+            container.innerHTML = `
+                <div class="bg-card text-card-foreground p-2 rounded-lg border-none shadow-none w-48">
+                    <h3 class="font-headline text-base">${point.region}</h3>
+                    <p class="text-xs text-muted-foreground">Data from ${point.year}</p>
+                    <div class="text-sm mt-2">
+                        <span class="font-semibold text-primary">Bloom Intensity: </span>
+                        ${(point.bloom_intensity * 100).toFixed(0)}%
+                    </div>
+                </div>
+            `;
+            return container;
+        });
+    });
+
+  }, [filteredData, map])
+
 
   const handleLocationChange = (locationId: string) => {
     const location = LOCATIONS.find(l => l.id === locationId) || null;
@@ -161,45 +219,13 @@ export default function InteractiveMap({ onLocationChange }: InteractiveMapProps
         </Button>
       </div>
 
-       <MapContainer
-        center={[20, 0]}
-        zoom={2}
+       <div
+        ref={mapRef}
         className="h-full w-full rounded-lg overflow-hidden border shadow-lg z-10"
-        scrollWheelZoom={true}
         >
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        />
-        <MapController location={selectedLocation} />
-        {filteredData.map((point) => (
-          <Marker
-            key={point.id}
-            position={[point.lat, point.lng]}
-            icon={createFlowerIcon(point)}
-          >
-            <Popup>
-               <Card className="border-none shadow-none bg-transparent">
-                  <CardHeader className="p-2">
-                      <div className="flex justify-between items-start">
-                          <div>
-                            <CardTitle className="text-base font-headline">{point.region}</CardTitle>
-                            <CardDescription>Data from {point.year}</CardDescription>
-                          </div>
-                      </div>
-                  </CardHeader>
-                  <CardContent className="p-2 pt-0">
-                      <div className="text-sm">
-                          <span className="font-semibold text-primary">Bloom Intensity: </span>
-                          {(point.bloom_intensity * 100).toFixed(0)}%
-                      </div>
-                  </CardContent>
-              </Card>
-            </Popup>
-          </Marker>
-        ))}
-        <MapLegend />
-      </MapContainer>
+        {map && <MapController location={selectedLocation} map={map} />}
+        {map && <MapLegend />}
+      </div>
       <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-11/12 md:w-1/2 bg-background/70 backdrop-blur-md p-4 rounded-lg border shadow-2xl z-20">
         <TimelineSlider
           years={MOCK_YEARS}
