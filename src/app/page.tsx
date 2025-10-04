@@ -72,12 +72,15 @@ export default function Home() {
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <SidebarInset className={
-            "flex-1 w-full bg-background " +
-            (activeView === 'map' ? "h-full" : "h-full overflow-y-auto p-4 md:p-6")
-          }>
-             {renderContent()}
-          </SidebarInset>
+          {activeView === 'map' ? (
+            <div className="flex-1 w-full h-full bg-background">
+              {renderContent()}
+            </div>
+          ) : (
+            <SidebarInset className="flex-1 w-full h-full overflow-y-auto p-4 md:p-6">
+               {renderContent()}
+            </SidebarInset>
+          )}
         </div>
       </div>
     </SidebarProvider>
