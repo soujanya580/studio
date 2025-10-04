@@ -4,11 +4,12 @@
 import { useState } from 'react';
 import dynamic from 'next/dynamic'
 import { Header } from "@/components/layout/header";
-import { Sidebar, SidebarProvider, SidebarInset, SidebarTrigger, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
+import { Sidebar, SidebarProvider, SidebarContent, SidebarMenu, SidebarMenuItem, SidebarMenuButton } from '@/components/ui/sidebar';
 import { Map, LayoutDashboard, ShieldAlert, BarChart3 } from 'lucide-react';
 import AICharts from '@/components/bloom-watch/ai-charts';
 import AnomalyDetection from '@/components/bloom-watch/anomaly-detection';
 import ClimateImpact from '@/components/bloom-watch/climate-impact';
+import { cn } from '@/lib/utils';
 
 const InteractiveMap = dynamic(
   () => import('@/components/bloom-watch/interactive-map'),
@@ -72,15 +73,11 @@ export default function Home() {
               </SidebarMenu>
             </SidebarContent>
           </Sidebar>
-          <div className="flex-1 w-full h-full bg-background">
-            {activeView === 'map' ? (
-              renderContent()
-            ) : (
-              <SidebarInset className="flex-1 w-full h-full overflow-y-auto p-4 md:p-6">
-                 {renderContent()}
-              </SidebarInset>
-            )}
-          </div>
+          <main className="flex-1 w-full h-full bg-background overflow-auto">
+            <div className={cn("w-full h-full", activeView !== 'map' && "p-4 md:p-6")}>
+              {renderContent()}
+            </div>
+          </main>
         </div>
       </div>
     </SidebarProvider>
