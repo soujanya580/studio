@@ -119,13 +119,10 @@ export default function EcosystemHealthPage() {
     
     return [
       {
-        name: 'Bloom Period',
-        range: [locationPrediction.peakBloomStartDay, locationPrediction.peakBloomEndDay],
+        name: 'Period',
+        bloom: [locationPrediction.peakBloomStartDay, locationPrediction.peakBloomEndDay],
+        pollinator: [pollinatorActivity.start, pollinatorActivity.end],
       },
-      {
-        name: 'Pollinator Activity',
-        range: [pollinatorActivity.start, pollinatorActivity.end],
-      }
     ];
   }, [locationPrediction, pollinatorActivity]);
 
@@ -187,9 +184,9 @@ export default function EcosystemHealthPage() {
                     </CardHeader>
                     <CardContent>
                        {loading || !locationPrediction ? (
-                          <Skeleton className="h-[300px] w-full" />
+                          <Skeleton className="h-[200px] w-full" />
                         ) : (
-                        <ResponsiveContainer width="100%" height={300}>
+                        <ResponsiveContainer width="100%" height={200}>
                             <BarChart
                                 data={chartData}
                                 layout="vertical"
@@ -197,16 +194,16 @@ export default function EcosystemHealthPage() {
                             >
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis type="number" domain={[0, 365]} tickFormatter={getMonthFromDay} />
-                                <YAxis type="category" dataKey="name" width={120} />
+                                <YAxis type="category" dataKey="name" width={0} />
                                 <Tooltip
-                                    formatter={(value: number[], name) => {
-                                      return [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`]
+                                    formatter={(value: number[], name: string) => {
+                                      const label = name === 'bloom' ? 'Bloom' : 'Pollinator';
+                                      return [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`, label]
                                     }}
-                                    labelFormatter={(label) => label}
                                 />
                                 <Legend />
-                                <Bar dataKey="range" name="Bloom Period" fill="hsl(var(--primary))" barSize={20} />
-                                <Bar dataKey="range" name="Pollinator Activity" fill="hsl(var(--accent))" barSize={20} />
+                                <Bar dataKey="bloom" name="Bloom Period" fill="hsl(var(--primary))" barSize={30} />
+                                <Bar dataKey="pollinator" name="Pollinator Activity" fill="hsl(var(--accent))" barSize={30} />
                             </BarChart>
                         </ResponsiveContainer>
                        )}
@@ -257,5 +254,3 @@ export default function EcosystemHealthPage() {
     </div>
   );
 }
-
-    

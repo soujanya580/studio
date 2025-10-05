@@ -10,7 +10,7 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 
 export const WhatIfScenarioInputSchema = z.object({
   location: z.string().describe('The geographical location for the simulation (e.g., "Kyoto, Japan").'),
@@ -40,9 +40,9 @@ const whatIfScenarioPrompt = ai.definePrompt({
   Your task is to simulate the impact of a temperature change on a specific plant species in a given location.
 
   Scenario Details:
-  - Location: \${location}
-  - Plant Species: \${plantSpecies}
-  - Average Temperature Change: \${temperatureChange}°C
+  - Location: {{{location}}}
+  - Plant Species: {{{plantSpecies}}}
+  - Average Temperature Change: {{{temperatureChange}}}°C
 
   Based on established ecological models, a general rule of thumb is that for many temperate plant species, a 1°C increase in average temperature advances the timing of spring events (like blooming) by approximately 4-7 days.
 
