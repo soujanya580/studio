@@ -80,7 +80,7 @@ export default function Home() {
                 <div>Rose (Kashmir)</div>
               </div>
               <div className="bg-card/50 p-3 rounded border border-border">
-                <div className="text-xl mb-1">🪷</div>
+                <div className="text-xl mb-1">🌺</div>
                 <div>Lotus (Kerala)</div>
               </div>
             </div>
