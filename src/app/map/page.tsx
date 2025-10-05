@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { getDayOfYear, parse } from 'date-fns'
+import { getDayOfYear } from 'date-fns'
 import { Slider } from "@/components/ui/slider"
 import { MOCK_YEARS, locationsData } from '@/lib/mock-data'
 
@@ -55,7 +55,7 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
     let emoji = flowerEmojis[flowerType.toLowerCase().replace(/ /g, '-')] || flowerEmojis.default;
     
     if (status === 'dormant') {
-        emoji = '🥀';
+        emoji = '🌹';
     }
 
     return new L.DivIcon({
@@ -65,26 +65,46 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
     });
 }
 
-const getBloomStatus = (season: { start: number, end: number } | 'Year-round', year: number): 'blooming' | 'budding' | 'dormant' => {
-  // Use a fixed date within the year for consistent day of year calculation.
-  // Using today's month and day but in the selected year.
-  const today = new Date();
-  const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
-  
+const seasons = {
+    spring: { start: 80, end: 171 },   // Mar 21 - Jun 20
+    summer: { start: 172, end: 263 }, // Jun 21 - Sep 22
+    autumn: { start: 264, end: 354 }, // Sep 23 - Dec 21
+    winter: { start: 355, end: 79 },   // Dec 22 - Mar 20
+};
+
+const getBloomStatus = (season: { start: number, end: number } | 'Year-round', year: number, selectedSeason: string): 'blooming' | 'budding' | 'dormant' => {
   if (season === 'Year-round') {
     return 'blooming';
   }
 
   const buddingPeriod = 15;
 
-  if (currentDay >= season.start && currentDay <= season.end) {
-    return 'blooming';
-  } else if (currentDay >= season.start - buddingPeriod && currentDay < season.start) {
-    return 'budding';
+  if (selectedSeason === 'all') {
+    const today = new Date();
+    const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
+    if (currentDay >= season.start && currentDay <= season.end) {
+      return 'blooming';
+    } else if (currentDay >= season.start - buddingPeriod && currentDay < season.start) {
+      return 'budding';
+    }
   } else {
-    return 'dormant';
+    const seasonRange = seasons[selectedSeason as keyof typeof seasons];
+    if (seasonRange) {
+        // Check for overlap between flower season and selected season
+        const flowerStart = season.start;
+        const flowerEnd = season.end;
+        const seasonStart = seasonRange.start;
+        const seasonEnd = seasonRange.end;
+
+        if (flowerStart <= seasonEnd && flowerEnd >= seasonStart) {
+            return 'blooming';
+        }
+    }
   }
+  
+  return 'dormant';
 };
+
 
 const ChangeView = ({ center, zoom }: { center: [number, number]; zoom: number }) => {
   const map = useMap();
@@ -104,6 +124,8 @@ export default function FlowerMap() {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear())
   const [bloomData, setBloomData] = useState<any[]>([])
   const [loading, setLoading] = useState(true);
+  const [selectedSeason, setSelectedSeason] = useState('all');
+
 
   useEffect(() => {
     setIsClient(true)
@@ -180,7 +202,7 @@ export default function FlowerMap() {
     switch (status) {
       case 'blooming': return `${bloomIntensityText} Bloom 🌸`
       case 'budding': return 'Starting to Bloom 🌱'
-      case 'dormant': return 'Resting Season 🥀'
+      case 'dormant': return 'Resting Season 🌹'
       default: return 'Unknown Status'
     }
   }
@@ -226,7 +248,7 @@ export default function FlowerMap() {
         const flowersInState = state.flowers.length;
 
         return state.flowers.map((flower, flowerIndex) => {
-            const currentStatus = getBloomStatus(flower.bloomingSeason, selectedYear);
+            const currentStatus = getBloomStatus(flower.bloomingSeason, selectedYear, selectedSeason);
             
             // Spiral positioning logic
             const angle = (flowerIndex / flowersInState) * 2 * Math.PI;
@@ -302,9 +324,26 @@ export default function FlowerMap() {
               </div>
           </div>
           
+           {/* Season Selector */}
+            <div>
+              <label className="block text-sm font-medium text-foreground mb-2">
+                Blooming Season
+              </label>
+              <select
+                value={selectedSeason}
+                onChange={(e) => setSelectedSeason(e.target.value)}
+                className="w-full p-2 bg-background border border-input rounded-md focus:ring-2 focus:ring-ring"
+              >
+                <option value="all">Current Time</option>
+                <option value="spring">Spring</option>
+                <option value="summer">Summer</option>
+                <option value="autumn">Autumn</option>
+                <option value="winter">Winter</option>
+              </select>
+            </div>
 
           {/* Year Slider */}
-          <div className="lg:col-span-2">
+          <div className="">
             <label htmlFor="year-slider" className="block text-sm font-medium text-foreground mb-2">
               Timeline: <span className="font-bold text-primary">{selectedYear}</span>
             </label>
@@ -318,6 +357,7 @@ export default function FlowerMap() {
                     value={[yearIndex]}
                     onValueChange={(value) => setSelectedYear(MOCK_YEARS[value[0]])}
                     className="w-full"
+                    disabled={selectedSeason !== 'all'}
                 />
                 <span className="text-xs text-muted-foreground">{MOCK_YEARS[MOCK_YEARS.length - 1]}</span>
             </div>
