@@ -17,62 +17,167 @@ export const locationsData = {
     {
       id: 'india', name: 'India', lat: 20.5937, lng: 78.9629, zoom: 4,
       states: [
-        { id: 'karnataka', name: 'Karnataka', lat: 15.3173, lng: 75.7139, flower: 'jasmine', bloomingSeason: { start: 75, end: 304 }, description: 'Fragrant jasmine flowers of the Mysore region.' },
-        { id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946, flower: 'jacaranda', bloomingSeason: { start: 60, end: 150 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar".' },
-        { id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973, flower: 'rose', bloomingSeason: { start: 121, end: 212 }, description: 'Roses in the valleys of Kashmir.' },
-        { id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711, flower: 'lotus', bloomingSeason: 'Year-round', description: 'Lotus flowers in Kerala\'s backwaters.' },
-        { id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139, flower: 'marigold', bloomingSeason: { start: 274, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
-        { id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639, flower: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers.' },
+        { 
+          id: 'karnataka', name: 'Karnataka', lat: 15.3173, lng: 75.7139,
+          flowers: [
+            { name: 'jasmine', bloomingSeason: { start: 75, end: 304 }, description: 'Fragrant jasmine flowers of the Mysore region.' },
+            { name: 'lotus', bloomingSeason: { start: 180, end: 280 }, description: 'Sacred lotus blooming in lakes.' },
+            { name: 'orchid', bloomingSeason: { start: 150, end: 250 }, description: 'Exotic orchids of the Western Ghats.' },
+          ]
+        },
+        { 
+          id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946,
+          flowers: [
+            { name: 'jacaranda', bloomingSeason: { start: 60, end: 150 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar".' },
+            { name: 'bougainvillea', bloomingSeason: 'Year-round', description: 'Colorful bougainvillea covering walls and gates.' },
+            { name: 'plumeria', bloomingSeason: { start: 90, end: 300 }, description: 'Frangipani (Plumeria) trees with fragrant flowers.' },
+          ]
+        },
+        { 
+          id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973,
+          flowers: [
+            { name: 'rose', bloomingSeason: { start: 121, end: 212 }, description: 'Roses in the valleys of Kashmir.' },
+            { name: 'tulip', bloomingSeason: { start: 91, end: 120 }, description: 'Asia\'s largest tulip garden in Srinagar.' },
+            { name: 'saffron', bloomingSeason: { start: 288, end: 304 }, description: 'Famous saffron fields of Pampore.' },
+          ]
+        },
+        { 
+          id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711,
+          flowers: [
+            { name: 'lotus', bloomingSeason: 'Year-round', description: 'Lotus flowers in Kerala\'s backwaters.' },
+            { name: 'marigold', bloomingSeason: { start: 240, end: 330 }, description: 'Fields of marigolds during Onam festival.' },
+            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Common hibiscus flowers in household gardens.' },
+          ]
+        },
+        { 
+          id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139,
+          flowers: [
+            { name: 'marigold', bloomingSeason: { start: 274, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
+            { name: 'flame-of-the-forest', bloomingSeason: { start: 60, end: 120 }, description: 'The striking red flowers of the Palash tree.' },
+          ]
+        },
+        { 
+          id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639,
+          flowers: [
+            { name: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers.' },
+            { name: 'night-flowering-jasmine', bloomingSeason: { start: 258, end: 334 }, description: 'Shiuli flowers, a symbol of autumn festival.' },
+          ]
+        },
       ]
     },
     {
       id: 'japan', name: 'Japan', lat: 36.2048, lng: 138.2529, zoom: 5,
       states: [
-        { id: 'tokyo', name: 'Tokyo', lat: 35.6762, lng: 139.6503, flower: 'cherry', bloomingSeason: { start: 75, end: 105 }, description: 'Cherry blossoms (Sakura) in Tokyo parks.' },
-        { id: 'kyoto', name: 'Kyoto', lat: 35.0116, lng: 135.7681, flower: 'cherry', bloomingSeason: { start: 80, end: 100 }, description: 'Sakura at historic temples.' },
+        { 
+          id: 'tokyo', name: 'Tokyo', lat: 35.6762, lng: 139.6503,
+          flowers: [
+            { name: 'cherry', bloomingSeason: { start: 75, end: 105 }, description: 'Cherry blossoms (Sakura) in Tokyo parks.' },
+            { name: 'azalea', bloomingSeason: { start: 105, end: 135 }, description: 'Vibrant azaleas at Nezu Shrine.' },
+            { name: 'iris', bloomingSeason: { start: 152, end: 181 }, description: 'Japanese irises at Meiji Jingu.' },
+          ]
+        },
+        { 
+          id: 'kyoto', name: 'Kyoto', lat: 35.0116, lng: 135.7681,
+          flowers: [
+            { name: 'cherry', bloomingSeason: { start: 80, end: 100 }, description: 'Sakura at historic temples.' },
+            { name: 'peony', bloomingSeason: { start: 121, end: 151 }, description: 'Peonies in temple gardens.' },
+            { name: 'lotus', bloomingSeason: { start: 196, end: 227 }, description: 'Lotus ponds in full bloom.' },
+          ]
+        },
       ]
     },
     {
       id: 'netherlands', name: 'Netherlands', lat: 52.1326, lng: 5.2913, zoom: 7,
       states: [
-        { id: 'amsterdam', name: 'Amsterdam', lat: 52.3676, lng: 4.9041, flower: 'tulip', bloomingSeason: { start: 91, end: 135 }, description: 'Vibrant tulip fields near Amsterdam.' },
+        { 
+          id: 'amsterdam', name: 'Amsterdam', lat: 52.3676, lng: 4.9041,
+          flowers: [
+            { name: 'tulip', bloomingSeason: { start: 91, end: 135 }, description: 'Vibrant tulip fields near Amsterdam.' },
+            { name: 'daffodil', bloomingSeason: { start: 75, end: 105 }, description: 'Early spring daffodils.' },
+            { name: 'hyacinth', bloomingSeason: { start: 91, end: 120 }, description: 'Fragrant hyacinths in Keukenhof.' },
+          ]
+        },
       ]
     },
     {
       id: 'usa', name: 'United States', lat: 37.0902, lng: -95.7129, zoom: 4,
       states: [
-        { id: 'california', name: 'California', lat: 36.7783, lng: -119.4179, flower: 'sunflower', bloomingSeason: { start: 182, end: 243 }, description: 'Sunflower fields of California.' },
-        { id: 'hawaii', name: 'Hawaii', lat: 19.8968, lng: -155.5828, flower: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms.' },
+        { 
+          id: 'california', name: 'California', lat: 36.7783, lng: -119.4179,
+          flowers: [
+            { name: 'sunflower', bloomingSeason: { start: 182, end: 243 }, description: 'Sunflower fields of California.' },
+            { name: 'poppy', bloomingSeason: { start: 75, end: 135 }, description: 'California poppies during the superbloom.' },
+            { name: 'jacaranda', bloomingSeason: { start: 135, end: 181 }, description: 'Jacaranda trees in Southern California.' },
+          ]
+        },
+        { 
+          id: 'hawaii', name: 'Hawaii', lat: 19.8968, lng: -155.5828,
+          flowers: [
+            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms.' },
+            { name: 'plumeria', bloomingSeason: 'Year-round', description: 'Fragrant Plumeria used in leis.' },
+            { name: 'orchid', bloomingSeason: 'Year-round', description: 'A wide variety of orchids bloom all year.' },
+          ]
+        },
       ]
     },
     {
       id: 'brazil', name: 'Brazil', lat: -14.235, lng: -51.9253, zoom: 4,
       states: [
-        { id: 'amazonas', name: 'Amazonas', lat: -3.4168, lng: -65.8561, flower: 'lotus', bloomingSeason: 'Year-round', description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
+        { 
+          id: 'amazonas', name: 'Amazonas', lat: -3.4168, lng: -65.8561,
+          flowers: [
+            { name: 'lily', bloomingSeason: 'Year-round', description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
+            { name: 'orchid', bloomingSeason: 'Year-round', description: 'Countless species of wild orchids.' },
+          ]
+        },
       ]
     },
     {
       id: 'south-africa', name: 'South Africa', lat: -30.5595, lng: 22.9375, zoom: 5,
       states: [
-        { id: 'cape-town', name: 'Cape Town', lat: -33.9249, lng: 18.4241, flower: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse and unique fynbos biome of the Western Cape.' },
+        { 
+          id: 'cape-town', name: 'Cape Town', lat: -33.9249, lng: 18.4241,
+          flowers: [
+            { name: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse and unique fynbos biome of the Western Cape.' },
+            { name: 'protea', bloomingSeason: { start: 136, end: 273 }, description: 'The King Protea, South Africa\'s national flower.' },
+          ]
+        },
       ]
     },
     {
       id: 'australia', name: 'Australia', lat: -25.2744, lng: 133.7751, zoom: 4,
       states: [
-        { id: 'western-australia', name: 'Western Australia', lat: -31.9505, lng: 115.8605, flower: 'sunflower', bloomingSeason: { start: 244, end: 334 }, description: 'Famous wildflower carpets of Western Australia.' },
+        { 
+          id: 'western-australia', name: 'Western Australia', lat: -31.9505, lng: 115.8605,
+          flowers: [
+            { name: 'sunflower', bloomingSeason: { start: 244, end: 334 }, description: 'Famous wildflower carpets of Western Australia.' },
+            { name: 'kangaroo-paw', bloomingSeason: { start: 258, end: 345 }, description: 'Unique Kangaroo Paw flowers.' },
+          ]
+        },
       ]
     },
     {
       id: 'france', name: 'France', lat: 46.2276, lng: 2.2137, zoom: 5,
       states: [
-        { id: 'provence', name: 'Provence', lat: 43.9352, lng: 5.4676, flower: 'lavender', bloomingSeason: { start: 166, end: 227 }, description: 'Iconic lavender fields of Provence.' },
+        { 
+          id: 'provence', name: 'Provence', lat: 43.9352, lng: 5.4676,
+          flowers: [
+            { name: 'lavender', bloomingSeason: { start: 166, end: 227 }, description: 'Iconic lavender fields of Provence.' },
+            { name: 'sunflower', bloomingSeason: { start: 181, end: 243 }, description: 'Sunflowers turning their heads to the sun.' },
+          ]
+        },
       ]
     },
     {
       id: 'china', name: 'China', lat: 35.8617, lng: 104.1954, zoom: 4,
       states: [
-        { id: 'luoyang', name: 'Luoyang', lat: 34.6134, lng: 112.4536, flower: 'peony', bloomingSeason: { start: 100, end: 130 }, description: 'Luoyang is famous as the "City of Peonies".' },
+        { 
+          id: 'luoyang', name: 'Luoyang', lat: 34.6134, lng: 112.4536,
+          flowers: [
+            { name: 'peony', bloomingSeason: { start: 100, end: 130 }, description: 'Luoyang is famous as the "City of Peonies".' },
+            { name: 'lotus', bloomingSeason: { start: 152, end: 243 }, description: 'Lotus flowers in summer ponds.' },
+          ]
+        },
       ]
     }
   ]

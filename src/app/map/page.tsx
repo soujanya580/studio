@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
-import { getDayOfYear } from 'date-fns'
+import { getDayOfYear, parse } from 'date-fns'
 import { Slider } from "@/components/ui/slider"
 import { MOCK_YEARS, locationsData } from '@/lib/mock-data'
 
@@ -25,7 +25,7 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         sunflower: '🌻',
         cherry: '🌸',
         lotus: '🪷',
-        lavender: '💜',
+        lavender: '🌸',
         jasmine: '🌼',
         marigold: '🏵️',
         champa: '🌼',
@@ -33,6 +33,12 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         fynbos: '🌿',
         peony: '🌸',
         hibiscus: '🌺',
+        lily: '💮',
+        orchid: '🌸',
+        bougainvillea: '🌺',
+        plumeria: '🌼',
+        dahlia: '🌸',
+        zinnia: '🌸',
         default: '🌸'
     };
     const emoji = flowerEmojis[flowerType] || flowerEmojis.default;
@@ -49,7 +55,10 @@ const getBloomStatus = (season: { start: number, end: number } | 'Year-round', y
     return 'blooming';
   }
 
-  const currentDay = getDayOfYear(new Date(year, new Date().getMonth(), new Date().getDate()));
+  // Use a fixed date within the year (e.g., today's month and day, but in the selected year) to get a consistent day of year.
+  const today = new Date();
+  const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
+
   const buddingPeriod = 15;
 
   if (currentDay >= season.start && currentDay <= season.end) {
@@ -196,18 +205,21 @@ export default function FlowerMap() {
         const stateMatch = selectedState === 'all' || selectedState === state.id;
         return countryMatch && stateMatch;
     })
-    .map(state => {
-      const yearData = bloomData.find(d => d.region.includes(state.name));
-      const currentStatus = getBloomStatus(state.bloomingSeason, selectedYear);
-
-      return {
-        ...state,
-        lat: yearData?.lat || state.lat,
-        lng: yearData?.lng || state.lng,
-        bloom_intensity: yearData?.bloom_intensity,
-        currentStatus: currentStatus,
-      };
-    });
+    .flatMap(state => state.flowers.map(flower => {
+        const yearData = bloomData.find(d => d.region.includes(state.name));
+        const currentStatus = getBloomStatus(flower.bloomingSeason, selectedYear);
+        return {
+            ...state,
+            id: `${state.id}-${flower.name}`,
+            flower: flower.name,
+            bloomingSeason: flower.bloomingSeason,
+            description: flower.description,
+            lat: state.lat + (Math.random() - 0.5) * 0.1, // Offset to avoid overlap
+            lng: state.lng + (Math.random() - 0.5) * 0.1, // Offset to avoid overlap
+            bloom_intensity: yearData?.bloom_intensity,
+            currentStatus: currentStatus,
+        };
+    }));
 
   const yearIndex = MOCK_YEARS.indexOf(selectedYear);
 
