@@ -39,6 +39,7 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Input } from '@/components/ui/input';
 import { bloomSeasonPrediction, BloomSeasonPredictionOutput } from '@/ai/flows/bloom-season-prediction';
 
 const locations = [
@@ -94,7 +95,7 @@ export default function EcosystemHealthPage() {
   }, [prediction, selectedLocation]);
 
   const syncStatus = useMemo(() => {
-    if (!locationPrediction || !pollinatorActivity) return { status: 'loading', message: '', color: 'gray' };
+    if (!locationPrediction || !pollinatorActivity) return { status: 'loading', message: '', color: 'gray', icon: CheckCircle };
 
     const bloomStart = locationPrediction.peakBloomStartDay;
     const bloomEnd = locationPrediction.peakBloomEndDay;
@@ -197,7 +198,7 @@ export default function EcosystemHealthPage() {
                                 <XAxis type="number" domain={[0, 365]} tickFormatter={getMonthFromDay} />
                                 <YAxis type="category" dataKey="name" width={100} />
                                 <Tooltip
-                                    formatter={(value: number[], name: string) => [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`]}
+                                    formatter={(value: number[]) => [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`]}
                                     labelFormatter={() => ''}
                                 />
                                 <Legend />
@@ -253,3 +254,5 @@ export default function EcosystemHealthPage() {
     </div>
   );
 }
+
+    
