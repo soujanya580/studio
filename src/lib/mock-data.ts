@@ -53,14 +53,12 @@ export const locationsData = {
           id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139,
           flowers: [
             { name: 'marigold', bloomingSeason: { start: 274, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
-            { name: 'flame-of-the-forest', bloomingSeason: { start: 60, end: 120 }, description: 'The striking red flowers of the Palash tree.' },
           ]
         },
         { 
           id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639,
           flowers: [
             { name: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers.' },
-            { name: 'night-flowering-jasmine', bloomingSeason: { start: 258, end: 334 }, description: 'Shiuli flowers, a symbol of autumn festival.' },
           ]
         },
       ]

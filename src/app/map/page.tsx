@@ -40,8 +40,6 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         dahlia: '🌸',
         zinnia: '🌸',
         saffron: '🏵️',
-        'flame-of-the-forest': '🔥',
-        'night-flowering-jasmine': '🌃',
         azalea: '🌸',
         iris: '💮',
         daffodil: '🌷',
