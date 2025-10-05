@@ -23,19 +23,21 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { whatIfScenario, WhatIfScenarioInput, WhatIfScenarioOutput } from '@/ai/flows/what-if-scenario';
 
 const locations = [
-  'Kyoto, Japan',
-  'Amsterdam, Netherlands',
-  'California, USA',
-  'Kashmir, India',
-  'Bengaluru, India',
+  { name: 'Kyoto, Japan', confidence: 'High' },
+  { name: 'Amsterdam, Netherlands', confidence: 'High' },
+  { name: 'California, USA', confidence: 'Medium' },
+  { name: 'Kashmir, India', confidence: 'Medium' },
+  { name: 'Bengaluru, India', confidence: 'High' },
+  { name: 'Amazon Basin, Brazil', confidence: 'Low' },
 ];
 
 const species = [
-    'Cherry Blossoms',
-    'Tulips',
-    'Poppies',
-    'Saffron',
-    'Jacaranda',
+    { name: 'Cherry Blossoms', confidence: 'High' },
+    { name: 'Tulips', confidence: 'High' },
+    { name: 'Poppies', confidence: 'Medium' },
+    { name: 'Saffron', confidence: 'Medium' },
+    { name: 'Jacaranda', confidence: 'High' },
+    { name: 'Himalayan Blue Poppy', confidence: 'Low' },
 ];
 
 // Define the schema on the client-side to avoid serialization issues
@@ -67,10 +69,19 @@ export default function SimulatorPage() {
       const response = await whatIfScenario(values);
       setResult(response);
     } catch (e) {
-      setError('An error occurred while running the simulation. Please try again.');
+      setError('An error occurred while running the simulation. This can happen with low-confidence parameters or if the AI determines the scenario is too unlikely. Please try a different combination.');
       console.error(e);
     } finally {
       setLoading(false);
+    }
+  }
+
+  const getConfidenceColor = (confidence: string) => {
+    switch (confidence) {
+      case 'High': return 'text-green-500';
+      case 'Medium': return 'text-yellow-500';
+      case 'Low': return 'text-red-500';
+      default: return 'text-muted-foreground';
     }
   }
 
@@ -90,7 +101,7 @@ export default function SimulatorPage() {
         <Card className="mb-8">
           <CardHeader>
             <CardTitle>Simulation Parameters</CardTitle>
-            <CardDescription>Adjust the variables below to model different climate scenarios.</CardDescription>
+            <CardDescription>Adjust the variables below to model different climate scenarios. Confidence indicators suggest model reliability.</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -110,7 +121,12 @@ export default function SimulatorPage() {
                           </FormControl>
                           <SelectContent>
                             {locations.map((loc) => (
-                              <SelectItem key={loc} value={loc}>{loc}</SelectItem>
+                              <SelectItem key={loc.name} value={loc.name}>
+                                <div className="flex justify-between w-full">
+                                  <span>{loc.name}</span>
+                                  <span className={cn('text-xs', getConfidenceColor(loc.confidence))}>[{loc.confidence}]</span>
+                                </div>
+                              </SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
@@ -132,7 +148,12 @@ export default function SimulatorPage() {
                           </FormControl>
                           <SelectContent>
                             {species.map((s) => (
-                              <SelectItem key={s} value={s}>{s}</SelectItem>
+                              <SelectItem key={s.name} value={s.name}>
+                                 <div className="flex justify-between w-full">
+                                  <span>{s.name}</span>
+                                  <span className={cn('text-xs', getConfidenceColor(s.confidence))}>[{s.confidence}]</span>
+                                </div>
+                              </SelectItem>
                             ))}
                           </SelectContent>
                         </Select>
@@ -152,7 +173,7 @@ export default function SimulatorPage() {
                             type="number" 
                             step="0.5" 
                             placeholder="e.g., 2 for +2°C" {...field} 
-                            onChange={e => field.onChange(parseFloat(e.target.value))}
+                            onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
                         />
                       </FormControl>
                       <FormDescription>
@@ -229,3 +250,5 @@ export default function SimulatorPage() {
     </div>
   );
 }
+
+    
