@@ -11,16 +11,14 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-  ReferenceArea,
 } from 'recharts';
 import {
   MapPin,
   Calendar,
   AlertTriangle,
-  Zap,
-  Leaf,
   Bug,
   LineChart as LineChartIcon,
+  Leaf,
   CheckCircle,
   XCircle,
 } from 'lucide-react';
@@ -121,10 +119,13 @@ export default function EcosystemHealthPage() {
     
     return [
       {
-        name: 'Activity Period',
-        bloom: [locationPrediction.peakBloomStartDay, locationPrediction.peakBloomEndDay],
-        pollinator: [pollinatorActivity.start, pollinatorActivity.end],
+        name: 'Bloom Period',
+        range: [locationPrediction.peakBloomStartDay, locationPrediction.peakBloomEndDay],
       },
+      {
+        name: 'Pollinator Activity',
+        range: [pollinatorActivity.start, pollinatorActivity.end],
+      }
     ];
   }, [locationPrediction, pollinatorActivity]);
 
@@ -196,14 +197,16 @@ export default function EcosystemHealthPage() {
                             >
                                 <CartesianGrid strokeDasharray="3 3" />
                                 <XAxis type="number" domain={[0, 365]} tickFormatter={getMonthFromDay} />
-                                <YAxis type="category" dataKey="name" width={100} />
+                                <YAxis type="category" dataKey="name" width={120} />
                                 <Tooltip
-                                    formatter={(value: number[]) => [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`]}
-                                    labelFormatter={() => ''}
+                                    formatter={(value: number[], name) => {
+                                      return [`${getMonthFromDay(value[0])} - ${getMonthFromDay(value[1])}`]
+                                    }}
+                                    labelFormatter={(label) => label}
                                 />
                                 <Legend />
-                                <Bar dataKey="bloom" name="Bloom Period" fill="hsl(var(--primary))" stackId="a" />
-                                <Bar dataKey="pollinator" name="Pollinator Activity" fill="hsl(var(--accent))" stackId="a" />
+                                <Bar dataKey="range" name="Bloom Period" fill="hsl(var(--primary))" barSize={20} />
+                                <Bar dataKey="range" name="Pollinator Activity" fill="hsl(var(--accent))" barSize={20} />
                             </BarChart>
                         </ResponsiveContainer>
                        )}
