@@ -46,26 +46,6 @@ export default function Home() {
             linkLabel="Explore Trends"
           />
         </div>
-        
-        {/* AI Simulator Section */}
-        <div className="bg-gradient-to-br from-card to-secondary rounded-lg p-8 md:p-12 border border-border text-center mb-16">
-           <div className="max-w-3xl mx-auto">
-            <div className="mb-4 text-primary">
-              <FlaskConical size={40} className="mx-auto" />
-            </div>
-            <h2 className="text-3xl font-bold font-headline mb-4">AI-Powered Scenario Simulator</h2>
-            <p className="text-lg text-muted-foreground mb-6">
-              What happens if global temperatures rise by 2°C? Use our "What-If" simulator to model climate change scenarios and predict the impact on specific plant species and locations. A powerful tool for researchers and the climate-curious alike.
-            </p>
-            <Link 
-              href="/simulator"
-              className="inline-block bg-primary text-primary-foreground px-8 py-3 rounded-lg hover:bg-primary/90 transition-transform transform hover:scale-105 shadow-lg"
-              prefetch={true}
-            >
-              Run a Simulation
-            </Link>
-          </div>
-        </div>
 
         {/* India Focus Section */}
         <div className="bg-gradient-to-r from-primary/10 to-accent/10 rounded-lg p-8 border border-border">
