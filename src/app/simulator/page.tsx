@@ -21,6 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { whatIfScenario, WhatIfScenarioInput, WhatIfScenarioOutput } from '@/ai/flows/what-if-scenario';
+import { cn } from '@/lib/utils';
 
 const locations = [
   { name: 'Kyoto, Japan', confidence: 'High' },
@@ -250,5 +251,3 @@ export default function SimulatorPage() {
     </div>
   );
 }
-
-    
