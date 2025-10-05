@@ -72,10 +72,12 @@ export default function EcosystemHealthPage() {
 
   useEffect(() => {
     const fetchPrediction = async () => {
+      if (!selectedLocation) return;
       setLoading(true);
+      setPrediction(null);
       try {
         const response = await bloomSeasonPrediction({
-          locations: locations.map(l => l.name),
+          locations: [selectedLocation.name],
           year: new Date().getFullYear(),
         });
         setPrediction(response);
@@ -86,11 +88,12 @@ export default function EcosystemHealthPage() {
       }
     };
     fetchPrediction();
-  }, []);
+  }, [selectedLocation]);
 
   const locationPrediction = useMemo(() => {
-    return prediction?.predictions.find(p => p.location === selectedLocation.name);
-  }, [prediction, selectedLocation]);
+    if (!prediction) return null;
+    return prediction.predictions[0];
+  }, [prediction]);
 
   const syncStatus = useMemo(() => {
     if (!locationPrediction || !pollinatorActivity) return { status: 'loading', message: '', color: 'gray', icon: CheckCircle };

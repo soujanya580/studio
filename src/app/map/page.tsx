@@ -17,7 +17,7 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 })
 
-const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string, intensity?: 'High' | 'Normal' | 'Early') => {
+const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string) => {
     const emojis = {
       rose: '🌹',
       tulip: '🌷',
@@ -32,9 +32,7 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
       default: '🌼'
     };
 
-  const animationClass = status === 'blooming' 
-    ? (intensity === 'High' ? 'animate-blink-high' : intensity === 'Normal' ? 'animate-blink-normal' : 'animate-blink-early')
-    : status === 'budding' ? 'animate-blink-early' : '';
+  const animationClass = status === 'blooming' ? 'animate-blink-normal' : '';
 
 
   return new L.DivIcon({
@@ -361,7 +359,7 @@ export default function FlowerMap() {
             <Marker
               key={state.id}
               position={[state.lat, state.lng]}
-              icon={createFlowerIcon(state.currentStatus, state.flower, state.bloomIntensity)}
+              icon={createFlowerIcon(state.currentStatus, state.flower)}
             >
               <Popup>
                 <div className="min-w-[250px]">
