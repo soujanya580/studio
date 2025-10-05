@@ -9,7 +9,8 @@ import {
   Home,
   Flower,
   ChevronsLeft,
-  ChevronsRight
+  ChevronsRight,
+  FlaskConical,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -18,6 +19,7 @@ const navigation = [
   { name: 'Flower Map', href: '/map', icon: Map },
   { name: 'Climate Analysis', href: '/dashboard', icon: BarChart3 },
   { name: 'Anomaly Detection', href: '/anomalies', icon: AlertTriangle },
+  { name: 'Scenario Simulator', href: '/simulator', icon: FlaskConical },
 ]
 
 interface SidebarProps {
