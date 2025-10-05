@@ -68,11 +68,11 @@ export default function Home() {
             </p>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               <div className="bg-card/50 p-3 rounded border border-border">
-                <div className="text-xl mb-1">⭐</div>
+                <div className="text-xl mb-1">🌼</div>
                 <div>Jasmine (Karnataka)</div>
               </div>
               <div className="bg-card/50 p-3 rounded border border-border">
-                <div className="text-xl mb-1">🟠</div>
+                <div className="text-xl mb-1">🌼</div>
                 <div>Marigold (Bengaluru)</div>
               </div>
               <div className="bg-card/50 p-3 rounded border border-border">
