@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useState, useEffect } from 'react'
@@ -12,25 +13,32 @@ import {
 } from 'lucide-react'
 
 // Mock climate data with anomalies
-const generateClimateData = () => {
+const generateClimateData = (location: string, days: number) => {
   const data = []
-  const baseTemp = 15
-  const baseRainfall = 50
-  const baseHumidity = 65
-  const baseWind = 10
   
-  for (let i = 0; i < 30; i++) {
+  // Base values for different locations to make data unique
+  const locationBases = {
+    tokyo: { temp: 15, rain: 50, humidity: 65, wind: 15 },
+    amsterdam: { temp: 10, rain: 60, humidity: 80, wind: 20 },
+    kashmir: { temp: 5, rain: 30, humidity: 60, wind: 10 },
+    california: { temp: 25, rain: 10, humidity: 50, wind: 12 },
+    default: { temp: 15, rain: 50, humidity: 65, wind: 10 }
+  };
+  
+  const base = locationBases[location as keyof typeof locationBases] || locationBases.default;
+
+  for (let i = 0; i < days; i++) {
     const date = new Date()
-    date.setDate(date.getDate() - (29 - i))
+    date.setDate(date.getDate() - (days - 1 - i))
     
     // Introduce some anomalies
     const isAnomaly = Math.random() < 0.1
     const anomalyFactor = isAnomaly ? (Math.random() > 0.5 ? 1.8 : 0.4) : 1
     
-    const temperature = baseTemp + (Math.random() * 15 - 5) * anomalyFactor
-    const rainfall = Math.max(0, baseRainfall + (Math.random() * 40 - 20) * anomalyFactor)
-    const humidity = Math.max(0, Math.min(100, baseHumidity + (Math.random() * 30 - 15) * anomalyFactor))
-    const windSpeed = Math.max(0, baseWind + (Math.random() * 8 - 4) * anomalyFactor)
+    const temperature = base.temp + (Math.random() * 10 - 5) * anomalyFactor
+    const rainfall = Math.max(0, base.rain + (Math.random() * 40 - 20) * anomalyFactor)
+    const humidity = Math.max(0, Math.min(100, base.humidity + (Math.random() * 30 - 15) * anomalyFactor))
+    const windSpeed = Math.max(0, base.wind + (Math.random() * 8 - 4) * anomalyFactor)
     
     data.push({
       date: date.toISOString().split('T')[0],
@@ -67,14 +75,15 @@ export default function ClimateDashboard() {
   const [lastUpdated, setLastUpdated] = useState<string>('')
 
   useEffect(() => {
-    const data = generateClimateData()
+    const days = parseInt(timeRange.replace('d', ''), 10);
+    const data = generateClimateData(selectedLocation, days);
     setClimateData(data)
     
     // Detect anomalies
     const detectedAnomalies = data.filter(item => item.anomaly)
     setAnomalies(detectedAnomalies)
     setLastUpdated(new Date().toLocaleString())
-  }, [])
+  }, [selectedLocation, timeRange])
 
   // Calculate statistics
   const stats = {
@@ -371,4 +380,3 @@ export default function ClimateDashboard() {
   )
 }
 
-    
