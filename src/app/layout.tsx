@@ -33,7 +33,7 @@ export default function RootLayout({
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <title>Climate & Flower Bloom Tracker</title>
         <meta name="description" content="Monitor climate patterns and flower blooming seasons worldwide" />
