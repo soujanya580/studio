@@ -32,13 +32,13 @@ export default function Home() {
           </div>
 
           <div className="bg-card p-6 rounded-lg shadow-lg text-center border border-border">
-            <div className="text-4xl mb-4">📊</div>
-            <h3 className="text-xl font-semibold mb-2 font-headline">Climate Analysis</h3>
+            <div className="text-4xl mb-4">🌿</div>
+            <h3 className="text-xl font-semibold mb-2 font-headline">Ecosystem Health</h3>
             <p className="text-muted-foreground mb-4">
-              Comprehensive climate data analysis with interactive charts and real-time monitoring.
+              Analyze pollinator sync, climate risks, and bloom predictions with our AI-powered dashboard.
             </p>
             <Link 
-              href="/dashboard"
+              href="/ecosystem-health"
               className="inline-block bg-accent text-accent-foreground px-6 py-2 rounded-lg hover:bg-accent/80 transition-colors"
               prefetch={true}
             >

@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { 
   Map, 
-  BarChart3, 
+  LineChart, 
   AlertTriangle, 
   Home,
   Flower,
@@ -18,7 +18,7 @@ import { cn } from '@/lib/utils'
 const navigation = [
   { name: 'Home', href: '/', icon: Home },
   { name: 'Flower Map', href: '/map', icon: Map },
-  { name: 'Climate Analysis', href: '/dashboard', icon: BarChart3 },
+  { name: 'Ecosystem Health', href: '/ecosystem-health', icon: LineChart },
   { name: 'Anomaly Detection', href: '/anomalies', icon: AlertTriangle },
   { name: 'Scenario Simulator', href: '/simulator', icon: FlaskConical },
   { name: 'Trend Analytics', href: '/analytics', icon: TrendingUp },
