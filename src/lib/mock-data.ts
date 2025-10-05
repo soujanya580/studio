@@ -21,6 +21,8 @@ export const locationsData = {
         { id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946, flower: 'jacaranda', bloomingSeason: { start: 60, end: 150 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar".' },
         { id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973, flower: 'rose', bloomingSeason: { start: 121, end: 212 }, description: 'Roses in the valleys of Kashmir.' },
         { id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711, flower: 'lotus', bloomingSeason: 'Year-round', description: 'Lotus flowers in Kerala\'s backwaters.' },
+        { id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139, flower: 'marigold', bloomingSeason: { start: 274, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
+        { id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639, flower: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers.' },
       ]
     },
     {
