@@ -20,7 +20,6 @@ const navigation = [
   { name: 'Flower Map', href: '/map', icon: Map },
   { name: 'Ecosystem Health', href: '/ecosystem-health', icon: LineChart },
   { name: 'Anomaly Detection', href: '/anomalies', icon: AlertTriangle },
-  { name: 'Scenario Simulator', href: '/simulator', icon: FlaskConical },
   { name: 'Trend Analytics', href: '/analytics', icon: TrendingUp },
 ]
 
