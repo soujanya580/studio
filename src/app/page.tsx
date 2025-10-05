@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Map, LineChart, AlertTriangle, TrendingUp, FlaskConical, Leaf } from 'lucide-react';
+import { Map, LineChart, AlertTriangle, TrendingUp } from 'lucide-react';
 
 export default function Home() {
   return (

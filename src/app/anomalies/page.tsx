@@ -49,6 +49,31 @@ const anomalies = [
   }
 ]
 
+const colorStyles = {
+  destructive: {
+    bg: 'bg-destructive/10',
+    text: 'text-destructive',
+    badge: 'bg-destructive/20 text-destructive',
+  },
+  primary: {
+    bg: 'bg-primary/10',
+    text: 'text-primary',
+    badge: 'bg-yellow-500/20 text-yellow-500',
+  },
+  'chart-2': {
+    bg: 'bg-chart-2/10',
+    text: 'text-chart-2',
+    badge: 'bg-green-500/20 text-green-500',
+  },
+};
+
+const severityStyles = {
+    High: 'bg-destructive/20 text-destructive',
+    Medium: 'bg-yellow-500/20 text-yellow-500',
+    Low: 'bg-green-500/20 text-green-500'
+};
+
+
 export default function Anomalies() {
   return (
     <div className="p-6 h-full">
@@ -107,12 +132,14 @@ export default function Anomalies() {
           <div className="divide-y divide-border">
             {anomalies.map((anomaly) => {
               const Icon = anomaly.icon
+              const styles = colorStyles[anomaly.color as keyof typeof colorStyles] || colorStyles.primary;
+              const severityStyle = severityStyles[anomaly.severity as keyof typeof severityStyles] || severityStyles.Low;
               return (
                 <div key={anomaly.id} className="p-6 hover:bg-secondary">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-4">
-                      <div className={`p-3 rounded-lg bg-${anomaly.color}/10`}>
-                        <Icon className={`w-6 h-6 text-${anomaly.color}`} />
+                      <div className={`p-3 rounded-lg ${styles.bg}`}>
+                        <Icon className={`w-6 h-6 ${styles.text}`} />
                       </div>
                       <div>
                         <h3 className="font-semibold text-foreground">{anomaly.type}</h3>
@@ -125,11 +152,7 @@ export default function Anomalies() {
                           <span className="text-sm text-muted-foreground">Detected:</span>
                           <p className="font-medium">{anomaly.value} vs {anomaly.normal}</p>
                         </div>
-                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                          anomaly.severity === 'High' ? 'bg-destructive/20 text-destructive' :
-                          anomaly.severity === 'Medium' ? 'bg-yellow-500/20 text-yellow-500' :
-                          'bg-green-500/20 text-green-500'
-                        }`}>
+                        <span className={`px-3 py-1 rounded-full text-sm font-medium ${severityStyle}`}>
                           {anomaly.severity}
                         </span>
                         <div className="text-sm text-muted-foreground">
