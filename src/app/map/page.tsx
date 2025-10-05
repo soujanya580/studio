@@ -19,29 +19,28 @@ L.Icon.Default.mergeOptions({
 
 const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType: string) => {
     const animationClass = status === 'blooming' ? 'blinking-flower' : '';
-
-    const svgs: { [key: string]: string } = {
-        rose: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10c-15 15-30 20-30 40 0 20 20 40 30 20 10-20 30 0 30-20 0-20-15-25-30-40z" fill="#ff4d4d"/><path d="M50 30c-10 10-20 15-20 30 0 15 15 30 20 10 5-20 20-5 20-10 0-15-10-20-20-30z" fill="#ff1a1a"/></svg>`,
-        tulip: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M30 10 Q50 30 70 10 L 90 90 H 10 L 30 10" fill="#ff751a"/><path d="M50 20 Q 60 40 70 20 L 80 90 H 20 L 50 20" fill="#ffc266"/></svg>`,
-        sunflower: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><circle cx="50" cy="50" r="20" fill="#663300"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(0)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(45)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(90)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(135)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(180)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(225)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(270)"/><path d="M50 0 L 60 30 H 40 Z" fill="#ffdb4d" transform-origin="50 50" transform="rotate(315)"/></svg>`,
-        cherry: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10 C 40 20, 20 20, 10 50 S 20 80, 50 90 S 80 80, 90 50 S 60 20, 50 10" fill="#ffb3b3"/><circle cx="50" cy="50" r="10" fill="#fff"/></svg>`,
-        lotus: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 20 C 30 40, 20 70, 50 90 C 80 70, 70 40, 50 20" fill="#ff99ff"/><path d="M20 50 C 40 60, 60 60, 80 50" fill="#ffccff"/></svg>`,
-        lavender: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><rect x="48" y="20" width="4" height="70" fill="#9966cc"/><circle cx="50" cy="20" r="5" fill="#c299ff"/><circle cx="55" cy="30" r="5" fill="#c299ff"/><circle cx="45" cy="40" r="5" fill="#c299ff"/><circle cx="55" cy="50" r="5" fill="#c299ff"/><circle cx="45" cy="60" r="5" fill="#c299ff"/></svg>`,
-        jasmine: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10 L 60 40 L 90 50 L 60 60 L 50 90 L 40 60 L 10 50 L 40 40 Z" fill="#ffffff" stroke="#e6e6e6" stroke-width="2"/><circle cx="50" cy="50" r="8" fill="#ffff99"/></svg>`,
-        marigold: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><circle cx="50" cy="50" r="40" fill="#ff9900"/><circle cx="50" cy="50" r="30" fill="#ffbf00"/><circle cx="50" cy="50" r="20" fill="#ffdd66"/></svg>`,
-        champa: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10 C 20 40, 20 70, 50 90 C 80 70, 80 40, 50 10" fill="#fff2e6"/><path d="M50 50 C 40 55, 30 60, 50 70 C 70 60, 60 55, 50 50" fill="#ffe0b3"/></svg>`,
-        jacaranda: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10 C 30 30, 20 60, 50 90 C 80 60, 70 30, 50 10" fill="#b366ff"/><path d="M50 10 C 40 25, 30 40, 50 60 C 70 40, 60 25, 50 10" fill="#d9b3ff"/></svg>`,
-        fynbos: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 90 L 50 10" stroke="#cc9900" stroke-width="4"/><path d="M50 20 L 70 30" stroke="#cc9900" stroke-width="3"/><path d="M50 35 L 30 45" stroke="#cc9900" stroke-width="3"/><path d="M50 50 L 70 60" stroke="#cc9900" stroke-width="3"/></svg>`,
-        peony: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><circle cx="50" cy="50" r="40" fill="#ffb3de"/><circle cx="50" cy="50" r="30" fill="#ffcce7"/><circle cx="50" cy="50" r="20" fill="#ffe6f3"/></svg>`,
-        hibiscus: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><path d="M50 10 C 20 30, 10 60, 50 90 C 90 60, 80 30, 50 10" fill="#ff3333"/><rect x="48" y="0" width="4" height="50" fill="#ff9933"/><circle cx="50" cy="50" r="10" fill="#ffff00"/></svg>`,
-        default: `<svg xmlns="http://www.w3org/2000/svg" viewBox="0 0 100 100" class="${animationClass}"><circle cx="50" cy="50" r="30" fill="#ffffcc"/><circle cx="50" cy="50" r="15" fill="#ffcc00"/></svg>`
+    const flowerEmojis: { [key: string]: string } = {
+        rose: '🌹',
+        tulip: '🌷',
+        sunflower: '🌻',
+        cherry: '🌸',
+        lotus: '🪷',
+        lavender: '💜',
+        jasmine: '🌼',
+        marigold: '🏵️',
+        champa: '🌼',
+        jacaranda: '🌸',
+        fynbos: '🌿',
+        peony: '🌸',
+        hibiscus: '🌺',
+        default: '🌸'
     };
+    const emoji = flowerEmojis[flowerType] || flowerEmojis.default;
 
     return new L.DivIcon({
-        html: `<div style="width: 32px; height: 32px;">${svgs[flowerType] || svgs.default}</div>`,
+        html: `<div class="${animationClass}">${emoji}</div>`,
         className: 'flower-marker',
-        iconSize: [32, 32],
-        iconAnchor: [16, 32],
+        iconSize: [24, 24],
     });
 }
 

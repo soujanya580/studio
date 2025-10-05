@@ -124,30 +124,24 @@
 }
 
 @keyframes bloom {
-  0% {
-    transform: scale(0.8);
-    opacity: 0.7;
-    filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.5));
+  from {
+    transform: scale(0.5);
+    opacity: 0.5;
   }
-  50% {
-    transform: scale(1.1);
+  to {
+    transform: scale(1);
     opacity: 1;
-    filter: drop-shadow(0 0 8px hsl(var(--primary)));
-  }
-  100% {
-    transform: scale(0.8);
-    opacity: 0.7;
-    filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.5));
   }
 }
-
 
 /* Custom flower marker styles */
 .flower-marker {
   background: transparent !important;
   border: none !important;
+  font-size: 24px;
+  text-shadow: 0 0 5px hsl(var(--primary) / 0.7);
 }
 
 .blinking-flower {
-  animation: bloom 1.5s infinite;
+  animation: bloom 1s infinite alternate;
 }
