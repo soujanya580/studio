@@ -374,7 +374,6 @@ export default function FlowerMap() {
                     value={[yearIndex]}
                     onValueChange={(value) => setSelectedYear(MOCK_YEARS[value[0]])}
                     className="w-full"
-                    disabled={selectedSeason !== 'all'}
                 />
                 <span className="text-xs text-muted-foreground">{MOCK_YEARS[MOCK_YEARS.length - 1]}</span>
             </div>

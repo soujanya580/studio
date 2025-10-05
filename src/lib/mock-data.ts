@@ -10,7 +10,7 @@ export type Location = {
   zoom: number;
 }
 
-export const MOCK_YEARS = Array.from({ length: 15 }, (_, i) => 2010 + i);
+export const MOCK_YEARS = Array.from({ length: 12 }, (_, i) => 2014 + i);
 
 export const locationsData = {
   countries: [
@@ -20,26 +20,26 @@ export const locationsData = {
         { 
           id: 'karnataka', name: 'Karnataka', lat: 15.3173, lng: 75.7139,
           flowers: [
-            { name: 'jasmine', bloomingSeason: { start: 181, end: 273 }, description: 'Fragrant jasmine flowers of the Mysore region bloom in summer.' },
-            { name: 'marigold', bloomingSeason: { start: 274, end: 334 }, description: 'Marigolds are often seen in Autumn festivals.' },
-            { name: 'orchid', bloomingSeason: { start: 152, end: 243 }, description: 'Exotic orchids of the Western Ghats bloom during the monsoon.' },
-            { name: 'gulmohar', bloomingSeason: { start: 121, end: 181 }, description: 'The Flame Tree (Gulmohar) has vibrant red flowers in late spring/early summer.' },
+            { name: 'jasmine', bloomingSeason: { start: 181, end: 212 }, description: 'Fragrant jasmine flowers of the Mysore region bloom in summer.' },
+            { name: 'marigold', bloomingSeason: { start: 274, end: 304 }, description: 'Marigolds are often seen in Autumn festivals.' },
+            { name: 'orchid', bloomingSeason: { start: 152, end: 181 }, description: 'Exotic orchids of the Western Ghats bloom during the monsoon.' },
+            { name: 'gulmohar', bloomingSeason: { start: 121, end: 151 }, description: 'The Flame Tree (Gulmohar) has vibrant red flowers in late spring.' },
           ]
         },
         { 
           id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946,
           flowers: [
-            { name: 'jacaranda', bloomingSeason: { start: 60, end: 120 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar", signal spring.' },
+            { name: 'jacaranda', bloomingSeason: { start: 75, end: 105 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar", signal spring.' },
             { name: 'bougainvillea', bloomingSeason: { start: 305, end: 365 }, description: 'Colorful bougainvillea often has a peak winter bloom.' },
-            { name: 'plumeria', bloomingSeason: { start: 121, end: 212 }, description: 'Frangipani (Plumeria) trees with fragrant summer flowers.' },
-            { name: 'zinnia', bloomingSeason: { start: 244, end: 304 }, description: 'Zinnias provide a burst of color in autumn.' },
+            { name: 'plumeria', bloomingSeason: { start: 121, end: 151 }, description: 'Frangipani (Plumeria) trees with fragrant summer flowers.' },
+            { name: 'zinnia', bloomingSeason: { start: 244, end: 280 }, description: 'Zinnias provide a burst of color in autumn.' },
           ]
         },
         { 
           id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973,
           flowers: [
             { name: 'rose', bloomingSeason: { start: 152, end: 212 }, description: 'Roses in the valleys of Kashmir bloom in summer.' },
-            { name: 'tulip', bloomingSeason: { start: 91, end: 120 }, description: 'Asia\'s largest tulip garden in Srinagar is a spring spectacle.' },
+            { name: 'tulip', bloomingSeason: { start: 91, end: 110 }, description: 'Asia\'s largest tulip garden in Srinagar is a spring spectacle.' },
             { name: 'saffron', bloomingSeason: { start: 288, end: 318 }, description: 'Famous saffron fields of Pampore bloom in late autumn.' },
             { name: 'iris', bloomingSeason: { start: 121, end: 151 }, description: 'Wild irises appear in late spring.' },
           ]
@@ -47,24 +47,26 @@ export const locationsData = {
         { 
           id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711,
           flowers: [
-            { name: 'lotus', bloomingSeason: { start: 181, end: 273 }, description: 'Lotus flowers bloom profusely in Kerala\'s backwaters during the monsoon.' },
-            { name: 'marigold', bloomingSeason: { start: 244, end: 334 }, description: 'Fields of marigolds are prepared for the autumn Onam festival.' },
-            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Common hibiscus flowers in household gardens bloom all year, but peak in summer.' },
-            { name: 'orchid', bloomingSeason: { start: 121, end: 212 }, description: 'Monsoon season brings out the wild orchids.' },
+            { name: 'lotus', bloomingSeason: { start: 181, end: 212 }, description: 'Lotus flowers bloom profusely in Kerala\'s backwaters during the monsoon.' },
+            { name: 'marigold', bloomingSeason: { start: 244, end: 280 }, description: 'Fields of marigolds are prepared for the autumn Onam festival.' },
+            { name: 'hibiscus', bloomingSeason: { start: 152, end: 212 }, description: 'Common hibiscus flowers in household gardens peak in summer.' },
+            { name: 'orchid', bloomingSeason: { start: 121, end: 181 }, description: 'Monsoon season brings out the wild orchids.' },
           ]
         },
         { 
           id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139,
           flowers: [
             { name: 'marigold', bloomingSeason: { start: 305, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
-            { name: 'gulmohar', bloomingSeason: { start: 121, end: 181 }, description: 'The hot summers bring out the fiery Gulmohar blooms.' },
+            { name: 'gulmohar', bloomingSeason: { start: 130, end: 160 }, description: 'The hot summers bring out the fiery Gulmohar blooms.' },
+            { name: 'zinnia', bloomingSeason: { start: 250, end: 280 }, description: 'Autumn Zinnias are common in gardens.' },
           ]
         },
         { 
           id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639,
           flowers: [
-            { name: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers during summer.' },
+            { name: 'champa', bloomingSeason: { start: 152, end: 190 }, description: 'The intensely fragrant Champa (Plumeria) flowers during summer.' },
             { name: 'shiuli', bloomingSeason: { start: 274, end: 304 }, description: 'Shiuli (Night-flowering Jasmine) is a symbol of autumn and Durga Puja.' },
+             { name: 'hibiscus', bloomingSeason: { start: 121, end: 181 }, description: 'Summer hibiscus is a common sight.' },
           ]
         },
       ]
@@ -121,10 +123,10 @@ export const locationsData = {
         { 
           id: 'hawaii', name: 'Hawaii', lat: 19.8968, lng: -155.5828,
           flowers: [
-            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms are a symbol of Hawaii.' },
-            { name: 'plumeria', bloomingSeason: 'Year-round', description: 'Fragrant Plumeria used in leis bloom all year, peaking in spring and summer.' },
-            { name: 'orchid', bloomingSeason: 'Year-round', description: 'A wide variety of orchids bloom all year in the tropical climate.' },
-            { name: 'bougainvillea', bloomingSeason: 'Year-round', description: 'Bright bougainvillea is a constant presence.' },
+            { name: 'hibiscus', bloomingSeason: { start: 91, end: 181 }, description: 'Hibiscus blooms peak in Hawaiian spring/summer.' },
+            { name: 'plumeria', bloomingSeason: { start: 121, end: 212 }, description: 'Fragrant Plumeria used in leis bloom all year, peaking in spring and summer.' },
+            { name: 'orchid', bloomingSeason: { start: 60, end: 150 }, description: 'A wide variety of orchids bloom in the tropical spring.' },
+            { name: 'bougainvillea', bloomingSeason: { start: 305, end: 60 }, description: 'Bright bougainvillea is a constant presence, peaking in winter/spring.' },
           ]
         },
       ]
@@ -135,8 +137,9 @@ export const locationsData = {
         { 
           id: 'amazonas', name: 'Amazonas', lat: -3.4168, lng: -65.8561,
           flowers: [
-            { name: 'lily', bloomingSeason: 'Year-round', description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
-            { name: 'orchid', bloomingSeason: 'Year-round', description: 'Countless species of wild orchids bloom throughout the year.' },
+            { name: 'lily', bloomingSeason: { start: 1, end: 365 }, description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
+            { name: 'orchid', bloomingSeason: { start: 244, end: 334 }, description: 'Countless species of wild orchids bloom in their spring (our autumn).' },
+            { name: 'hibiscus', bloomingSeason: { start: 1, end: 90 }, description: 'Jungle hibiscus blooms in the rainy season.' },
           ]
         },
       ]
@@ -148,7 +151,7 @@ export const locationsData = {
           id: 'cape-town', name: 'Cape Town', lat: -33.9249, lng: 18.4241,
           flowers: [
             { name: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse fynbos biome of the Western Cape has its peak bloom in their spring (our autumn).' },
-            { name: 'protea', bloomingSeason: { start: 136, end: 273 }, description: 'The King Protea, South Africa\'s national flower, has a long blooming season through their winter.' },
+            { name: 'protea', bloomingSeason: { start: 136, end: 212 }, description: 'The King Protea, South Africa\'s national flower, has a long blooming season through their winter.' },
             { name: 'jacaranda', bloomingSeason: { start: 274, end: 334 }, description: 'Jacarandas create a purple spectacle in Pretoria and Johannesburg in their springtime.' },
           ]
         },
