@@ -25,6 +25,7 @@ export default function Home() {
             <Link 
               href="/map"
               className="inline-block bg-primary text-primary-foreground px-6 py-2 rounded-lg hover:bg-primary/80 transition-colors"
+              prefetch={true}
             >
               View Map
             </Link>
@@ -39,6 +40,7 @@ export default function Home() {
             <Link 
               href="/dashboard"
               className="inline-block bg-accent text-accent-foreground px-6 py-2 rounded-lg hover:bg-accent/80 transition-colors"
+              prefetch={true}
             >
               View Dashboard
             </Link>
@@ -53,6 +55,7 @@ export default function Home() {
             <Link 
               href="/anomalies"
               className="inline-block bg-destructive text-destructive-foreground px-6 py-2 rounded-lg hover:bg-destructive/80 transition-colors"
+              prefetch={true}
             >
               View Anomalies
             </Link>

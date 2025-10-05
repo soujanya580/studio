@@ -60,6 +60,7 @@ export default function Sidebar({ isCollapsed, setIsCollapsed }: SidebarProps) {
             <Link
               key={item.name}
               href={item.href}
+              prefetch={true}
               className={cn(
                 "flex items-center space-x-3 py-3 rounded-lg transition-colors",
                 {
