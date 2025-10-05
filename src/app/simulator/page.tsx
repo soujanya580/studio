@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -19,7 +20,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { whatIfScenario, WhatIfScenarioInput, WhatIfScenarioOutput, WhatIfScenarioInputSchema } from '@/ai/flows/what-if-scenario';
+import { whatIfScenario, WhatIfScenarioInput, WhatIfScenarioOutput } from '@/ai/flows/what-if-scenario';
 
 const locations = [
   'Kyoto, Japan',
@@ -37,13 +38,20 @@ const species = [
     'Jacaranda',
 ];
 
+// Define the schema on the client-side to avoid serialization issues
+const formSchema = z.object({
+  location: z.string().describe('The geographical location for the simulation (e.g., "Kyoto, Japan").'),
+  temperatureChange: z.number().describe('The hypothetical change in average temperature in degrees Celsius (e.g., 2 for +2°C).'),
+  plantSpecies: z.string().describe('The plant species to analyze (e.g., "Cherry Blossoms").'),
+});
+
 export default function SimulatorPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<WhatIfScenarioOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const form = useForm<WhatIfScenarioInput>({
-    resolver: zodResolver(WhatIfScenarioInputSchema),
+    resolver: zodResolver(formSchema),
     defaultValues: {
       location: 'Kyoto, Japan',
       plantSpecies: 'Cherry Blossoms',
@@ -120,7 +128,7 @@ export default function SimulatorPage() {
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder="Select a species" />
-                            </SelectTrigger>
+                            </Trigger>
                           </FormControl>
                           <SelectContent>
                             {species.map((s) => (
