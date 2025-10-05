@@ -54,10 +54,6 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
 
     let emoji = flowerEmojis[flowerType.toLowerCase().replace(/ /g, '-')] || flowerEmojis.default;
     
-    if (status === 'dormant') {
-        emoji = '🌹';
-    }
-
     return new L.DivIcon({
         html: `<div class="${animationClass}">${emoji}</div>`,
         className: 'flower-marker',
