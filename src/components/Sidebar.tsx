@@ -11,6 +11,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   FlaskConical,
+  TrendingUp,
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
@@ -20,6 +21,7 @@ const navigation = [
   { name: 'Climate Analysis', href: '/dashboard', icon: BarChart3 },
   { name: 'Anomaly Detection', href: '/anomalies', icon: AlertTriangle },
   { name: 'Scenario Simulator', href: '/simulator', icon: FlaskConical },
+  { name: 'Trend Analytics', href: '/analytics', icon: TrendingUp },
 ]
 
 interface SidebarProps {
