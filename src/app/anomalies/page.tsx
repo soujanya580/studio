@@ -1,70 +1,34 @@
+
 'use client'
 
-import { AlertTriangle, Thermometer, Droplets, Wind, Calendar } from 'lucide-react'
+import { useState } from 'react'
+import { AlertTriangle, Thermometer, Droplets, Wind, Calendar, MapPin } from 'lucide-react'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import { locationsData as allLocations } from '@/lib/mock-data';
 
-const anomalies = [
-  {
-    id: 1,
-    type: 'Temperature Spike',
-    location: 'Bengaluru, India',
-    severity: 'High',
-    value: '38°C',
-    normal: '32°C',
-    date: '2024-03-15',
-    icon: Thermometer,
-    color: 'destructive'
-  },
-  {
-    id: 2,
-    type: 'Unexpected Rainfall',
-    location: 'Karnataka, India',
-    severity: 'Medium',
-    value: '45mm',
-    normal: '15mm',
-    date: '2024-03-14',
-    icon: Droplets,
-    color: 'primary'
-  },
-  {
-    id: 3,
-    type: 'High Winds',
-    location: 'Tokyo, Japan',
-    severity: 'Low',
-    value: '35 km/h',
-    normal: '15 km/h',
-    date: '2024-03-13',
-    icon: Wind,
-    color: 'chart-2'
-  },
-  {
-    id: 4,
-    type: 'Temperature Drop',
-    location: 'Kashmir, India',
-    severity: 'Medium',
-    value: '-2°C',
-    normal: '5°C',
-    date: '2024-03-12',
-    icon: Thermometer,
-    color: 'primary'
-  }
-]
+const anomaliesData: { [key: string]: any[] } = {
+  all: [
+    { id: 1, type: 'Temperature Spike', location: 'Bengaluru, India', severity: 'High', value: '38°C', normal: '32°C', date: '2024-03-15', icon: Thermometer, color: 'destructive' },
+    { id: 2, type: 'Unexpected Rainfall', location: 'Provence, France', severity: 'Medium', value: '45mm', normal: '15mm', date: '2024-03-14', icon: Droplets, color: 'primary' },
+    { id: 3, type: 'High Winds', location: 'Tokyo, Japan', severity: 'Low', value: '35 km/h', normal: '15 km/h', date: '2024-03-13', icon: Wind, color: 'chart-2' },
+    { id: 4, type: 'Temperature Drop', location: 'Kashmir, India', severity: 'Medium', value: '-2°C', normal: '5°C', date: '2024-03-12', icon: Thermometer, color: 'primary' },
+  ],
+  india: [
+    { id: 1, type: 'Temperature Spike', location: 'Bengaluru, India', severity: 'High', value: '38°C', normal: '32°C', date: '2024-03-15', icon: Thermometer, color: 'destructive' },
+    { id: 4, type: 'Temperature Drop', location: 'Kashmir, India', severity: 'Medium', value: '-2°C', normal: '5°C', date: '2024-03-12', icon: Thermometer, color: 'primary' },
+  ],
+  japan: [
+    { id: 3, type: 'High Winds', location: 'Tokyo, Japan', severity: 'Low', value: '35 km/h', normal: '15 km/h', date: '2024-03-13', icon: Wind, color: 'chart-2' },
+  ],
+  france: [
+      { id: 2, type: 'Unexpected Rainfall', location: 'Provence, France', severity: 'Medium', value: '45mm', normal: '15mm', date: '2024-03-14', icon: Droplets, color: 'primary' },
+  ]
+};
 
 const colorStyles = {
-  destructive: {
-    bg: 'bg-destructive/10',
-    text: 'text-destructive',
-    badge: 'bg-destructive/20 text-destructive',
-  },
-  primary: {
-    bg: 'bg-primary/10',
-    text: 'text-primary',
-    badge: 'bg-yellow-500/20 text-yellow-500',
-  },
-  'chart-2': {
-    bg: 'bg-chart-2/10',
-    text: 'text-chart-2',
-    badge: 'bg-green-500/20 text-green-500',
-  },
+  destructive: { bg: 'bg-destructive/10', text: 'text-destructive' },
+  primary: { bg: 'bg-primary/10', text: 'text-primary' },
+  'chart-2': { bg: 'bg-chart-2/10', text: 'text-chart-2' },
 };
 
 const severityStyles = {
@@ -75,6 +39,9 @@ const severityStyles = {
 
 
 export default function Anomalies() {
+  const [selectedCountry, setSelectedCountry] = useState('all');
+  const anomalies = anomaliesData[selectedCountry] || [];
+
   return (
     <div className="p-6 h-full">
       <div className="max-w-6xl mx-auto">
@@ -84,6 +51,30 @@ export default function Anomalies() {
           <p className="text-muted-foreground">Detected climate anomalies and unusual patterns</p>
         </div>
 
+        {/* Filters */}
+         <div className="bg-card p-6 rounded-lg shadow border border-border mb-8">
+            <h2 className="text-xl font-semibold font-headline mb-4">Filters</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div>
+                  <label className="block text-sm font-medium text-card-foreground mb-2">
+                    <MapPin className="inline w-4 h-4 mr-2" />
+                    Country
+                  </label>
+                  <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select a country" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="all">All Countries</SelectItem>
+                      {allLocations.countries.map(loc => (
+                        <SelectItem key={loc.id} value={loc.id}>{loc.name}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+            </div>
+        </div>
+
         {/* Stats */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="bg-card p-6 rounded-lg shadow border border-border">
@@ -91,16 +82,16 @@ export default function Anomalies() {
               <AlertTriangle className="w-8 h-8 text-destructive" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted-foreground">Total Anomalies</p>
-                <p className="text-2xl font-bold text-foreground">24</p>
+                <p className="text-2xl font-bold text-foreground">{anomalies.length}</p>
               </div>
             </div>
           </div>
-          <div className="bg-card p-6 rounded-lg shadow border border-border">
+           <div className="bg-card p-6 rounded-lg shadow border border-border">
             <div className="flex items-center">
               <Thermometer className="w-8 h-8 text-yellow-500" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted-foreground">Temperature</p>
-                <p className="text-2xl font-bold text-foreground">12</p>
+                <p className="text-2xl font-bold text-foreground">{anomalies.filter(a => a.icon === Thermometer).length}</p>
               </div>
             </div>
           </div>
@@ -109,7 +100,7 @@ export default function Anomalies() {
               <Droplets className="w-8 h-8 text-primary" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted-foreground">Rainfall</p>
-                <p className="text-2xl font-bold text-foreground">8</p>
+                <p className="text-2xl font-bold text-foreground">{anomalies.filter(a => a.icon === Droplets).length}</p>
               </div>
             </div>
           </div>
@@ -118,7 +109,7 @@ export default function Anomalies() {
               <Wind className="w-8 h-8 text-chart-2" />
               <div className="ml-4">
                 <p className="text-sm font-medium text-muted-foreground">Wind</p>
-                <p className="text-2xl font-bold text-foreground">4</p>
+                <p className="text-2xl font-bold text-foreground">{anomalies.filter(a => a.icon === Wind).length}</p>
               </div>
             </div>
           </div>
@@ -130,7 +121,7 @@ export default function Anomalies() {
             <h2 className="text-xl font-semibold font-headline">Recent Anomalies</h2>
           </div>
           <div className="divide-y divide-border">
-            {anomalies.map((anomaly) => {
+            {anomalies.length > 0 ? anomalies.map((anomaly) => {
               const Icon = anomaly.icon
               const styles = colorStyles[anomaly.color as keyof typeof colorStyles] || colorStyles.primary;
               const severityStyle = severityStyles[anomaly.severity as keyof typeof severityStyles] || severityStyles.Low;
@@ -164,7 +155,11 @@ export default function Anomalies() {
                   </div>
                 </div>
               )
-            })}
+            }) : (
+              <div className="p-6 text-center text-muted-foreground">
+                No anomalies to display for the selected country.
+              </div>
+            )}
           </div>
         </div>
       </div>

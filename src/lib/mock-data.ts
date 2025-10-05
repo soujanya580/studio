@@ -1,4 +1,5 @@
 
+
 // Mock data to simulate preprocessed satellite information.
 // In a real application, this would come from a backend that processes NASA MODIS NDVI data.
 
@@ -9,16 +10,71 @@ export type Location = {
   zoom: number;
 }
 
-export const LOCATIONS: Location[] = [
-  { id: 'global', name: 'Global', center: [20, 0], zoom: 2 },
-  { id: 'india', name: 'India', center: [20.5937, 78.9629], zoom: 5 },
-  { id: 'bengaluru', name: 'Bengaluru, India', center: [12.9716, 77.5946], zoom: 12 },
-  { id: 'kyoto', name: 'Kyoto, Japan', center: [35.0116, 135.7681], zoom: 11 },
-  { id: 'california', name: 'California, USA', center: [36.7783, -119.4179], zoom: 6 },
-  { id: 'netherlands', name: 'Netherlands', center: [52.1326, 5.2913], zoom: 8 },
-]
-
 export const MOCK_YEARS = Array.from({ length: 15 }, (_, i) => 2010 + i);
+
+export const locationsData = {
+  countries: [
+    {
+      id: 'india', name: 'India', lat: 20.5937, lng: 78.9629, zoom: 4,
+      states: [
+        { id: 'karnataka', name: 'Karnataka', lat: 15.3173, lng: 75.7139, flower: 'jasmine', bloomingSeason: { start: 75, end: 304 }, description: 'Fragrant jasmine flowers of the Mysore region.' },
+        { id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946, flower: 'jacaranda', bloomingSeason: { start: 60, end: 150 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar".' },
+        { id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973, flower: 'rose', bloomingSeason: { start: 121, end: 212 }, description: 'Roses in the valleys of Kashmir.' },
+        { id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711, flower: 'lotus', bloomingSeason: 'Year-round', description: 'Lotus flowers in Kerala\'s backwaters.' },
+      ]
+    },
+    {
+      id: 'japan', name: 'Japan', lat: 36.2048, lng: 138.2529, zoom: 5,
+      states: [
+        { id: 'tokyo', name: 'Tokyo', lat: 35.6762, lng: 139.6503, flower: 'cherry', bloomingSeason: { start: 75, end: 105 }, description: 'Cherry blossoms (Sakura) in Tokyo parks.' },
+        { id: 'kyoto', name: 'Kyoto', lat: 35.0116, lng: 135.7681, flower: 'cherry', bloomingSeason: { start: 80, end: 100 }, description: 'Sakura at historic temples.' },
+      ]
+    },
+    {
+      id: 'netherlands', name: 'Netherlands', lat: 52.1326, lng: 5.2913, zoom: 7,
+      states: [
+        { id: 'amsterdam', name: 'Amsterdam', lat: 52.3676, lng: 4.9041, flower: 'tulip', bloomingSeason: { start: 91, end: 135 }, description: 'Vibrant tulip fields near Amsterdam.' },
+      ]
+    },
+    {
+      id: 'usa', name: 'United States', lat: 37.0902, lng: -95.7129, zoom: 4,
+      states: [
+        { id: 'california', name: 'California', lat: 36.7783, lng: -119.4179, flower: 'sunflower', bloomingSeason: { start: 182, end: 243 }, description: 'Sunflower fields of California.' },
+        { id: 'hawaii', name: 'Hawaii', lat: 19.8968, lng: -155.5828, flower: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms.' },
+      ]
+    },
+    {
+      id: 'brazil', name: 'Brazil', lat: -14.235, lng: -51.9253, zoom: 4,
+      states: [
+        { id: 'amazonas', name: 'Amazonas', lat: -3.4168, lng: -65.8561, flower: 'lotus', bloomingSeason: 'Year-round', description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
+      ]
+    },
+    {
+      id: 'south-africa', name: 'South Africa', lat: -30.5595, lng: 22.9375, zoom: 5,
+      states: [
+        { id: 'cape-town', name: 'Cape Town', lat: -33.9249, lng: 18.4241, flower: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse and unique fynbos biome of the Western Cape.' },
+      ]
+    },
+    {
+      id: 'australia', name: 'Australia', lat: -25.2744, lng: 133.7751, zoom: 4,
+      states: [
+        { id: 'western-australia', name: 'Western Australia', lat: -31.9505, lng: 115.8605, flower: 'sunflower', bloomingSeason: { start: 244, end: 334 }, description: 'Famous wildflower carpets of Western Australia.' },
+      ]
+    },
+    {
+      id: 'france', name: 'France', lat: 46.2276, lng: 2.2137, zoom: 5,
+      states: [
+        { id: 'provence', name: 'Provence', lat: 43.9352, lng: 5.4676, flower: 'lavender', bloomingSeason: { start: 166, end: 227 }, description: 'Iconic lavender fields of Provence.' },
+      ]
+    },
+    {
+      id: 'china', name: 'China', lat: 35.8617, lng: 104.1954, zoom: 4,
+      states: [
+        { id: 'luoyang', name: 'Luoyang', lat: 34.6134, lng: 112.4536, flower: 'peony', bloomingSeason: { start: 100, end: 130 }, description: 'Luoyang is famous as the "City of Peonies".' },
+      ]
+    }
+  ]
+};
 
 export const MOCK_BLOOM_DATA = [
   // Amazon Rainforest
