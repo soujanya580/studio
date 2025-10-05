@@ -25,7 +25,7 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         sunflower: '🌻',
         cherry: '🌸',
         lotus: '💮',
-        lavender: '💐',
+        lavender: '🌸', // Using flower blossom instead of heart
         jasmine: '🌼',
         marigold: '🏵️',
         champa: '🌼',
@@ -47,11 +47,24 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         poppy: '🌹',
         protea: '🏵️',
         'kangaroo-paw': '🐾',
+        gulmohar: '🌺',
+        shiuli: '🌼',
+        maple: '🍁',
+        wattle: '🌼',
+        chrysanthemum: '🏵️',
         default: '🌸'
     };
 
     let emoji = flowerEmojis[flowerType.toLowerCase().replace(/ /g, '-')] || flowerEmojis.default;
     
+    if (status === 'dormant') {
+      return new L.DivIcon({
+        html: `<div>${emoji}</div>`,
+        className: 'flower-marker',
+        iconSize: [24, 24],
+      });
+    }
+
     return new L.DivIcon({
         html: `<div class="${animationClass}">${emoji}</div>`,
         className: 'flower-marker',
@@ -67,15 +80,15 @@ const seasons = {
 };
 
 const getBloomStatus = (season: { start: number, end: number } | 'Year-round', year: number, selectedSeason: string): 'blooming' | 'budding' | 'dormant' => {
-  if (season === 'Year-round') {
-    return 'blooming';
-  }
-
   const buddingPeriod = 15;
 
   if (selectedSeason === 'all') {
     const today = new Date();
+    // Important: Use the selected year from the slider for an accurate day calculation
     const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
+    if (season === 'Year-round') {
+      return 'blooming';
+    }
     if (currentDay >= season.start && currentDay <= season.end) {
       return 'blooming';
     } else if (currentDay >= season.start - buddingPeriod && currentDay < season.start) {
@@ -84,14 +97,24 @@ const getBloomStatus = (season: { start: number, end: number } | 'Year-round', y
   } else {
     const seasonRange = seasons[selectedSeason as keyof typeof seasons];
     if (seasonRange) {
+        if (season === 'Year-round') {
+            return 'blooming';
+        }
         // Check for overlap between flower season and selected season
         const flowerStart = season.start;
         const flowerEnd = season.end;
         const seasonStart = seasonRange.start;
         const seasonEnd = seasonRange.end;
 
-        if (flowerStart <= seasonEnd && flowerEnd >= seasonStart) {
-            return 'blooming';
+        // Handle winter case where season wraps around the year
+        if (seasonStart > seasonEnd) { // e.g., winter starts day 355, ends day 79
+            if ((flowerStart >= seasonStart && flowerStart <= 365) || (flowerStart >= 1 && flowerStart <= seasonEnd)) {
+                return 'blooming';
+            }
+        } else {
+            if (flowerStart <= seasonEnd && flowerEnd >= seasonStart) {
+                return 'blooming';
+            }
         }
     }
   }

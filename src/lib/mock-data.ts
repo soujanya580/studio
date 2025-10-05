@@ -20,45 +20,51 @@ export const locationsData = {
         { 
           id: 'karnataka', name: 'Karnataka', lat: 15.3173, lng: 75.7139,
           flowers: [
-            { name: 'jasmine', bloomingSeason: { start: 75, end: 304 }, description: 'Fragrant jasmine flowers of the Mysore region.' },
-            { name: 'lotus', bloomingSeason: { start: 180, end: 280 }, description: 'Sacred lotus blooming in lakes.' },
-            { name: 'orchid', bloomingSeason: { start: 150, end: 250 }, description: 'Exotic orchids of the Western Ghats.' },
+            { name: 'jasmine', bloomingSeason: { start: 181, end: 273 }, description: 'Fragrant jasmine flowers of the Mysore region bloom in summer.' },
+            { name: 'marigold', bloomingSeason: { start: 274, end: 334 }, description: 'Marigolds are often seen in Autumn festivals.' },
+            { name: 'orchid', bloomingSeason: { start: 152, end: 243 }, description: 'Exotic orchids of the Western Ghats bloom during the monsoon.' },
+            { name: 'gulmohar', bloomingSeason: { start: 121, end: 181 }, description: 'The Flame Tree (Gulmohar) has vibrant red flowers in late spring/early summer.' },
           ]
         },
         { 
           id: 'bengaluru', name: 'Bengaluru', lat: 12.9716, lng: 77.5946,
           flowers: [
-            { name: 'jacaranda', bloomingSeason: { start: 60, end: 150 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar".' },
-            { name: 'bougainvillea', bloomingSeason: 'Year-round', description: 'Colorful bougainvillea covering walls and gates.' },
-            { name: 'plumeria', bloomingSeason: { start: 90, end: 300 }, description: 'Frangipani (Plumeria) trees with fragrant flowers.' },
+            { name: 'jacaranda', bloomingSeason: { start: 60, end: 120 }, description: 'Vibrant Jacaranda blooms, known as "Neel Gulmohar", signal spring.' },
+            { name: 'bougainvillea', bloomingSeason: { start: 305, end: 365 }, description: 'Colorful bougainvillea often has a peak winter bloom.' },
+            { name: 'plumeria', bloomingSeason: { start: 121, end: 212 }, description: 'Frangipani (Plumeria) trees with fragrant summer flowers.' },
+            { name: 'zinnia', bloomingSeason: { start: 244, end: 304 }, description: 'Zinnias provide a burst of color in autumn.' },
           ]
         },
         { 
           id: 'kashmir', name: 'Kashmir', lat: 34.0837, lng: 74.7973,
           flowers: [
-            { name: 'rose', bloomingSeason: { start: 121, end: 212 }, description: 'Roses in the valleys of Kashmir.' },
-            { name: 'tulip', bloomingSeason: { start: 91, end: 120 }, description: 'Asia\'s largest tulip garden in Srinagar.' },
-            { name: 'saffron', bloomingSeason: { start: 288, end: 304 }, description: 'Famous saffron fields of Pampore.' },
+            { name: 'rose', bloomingSeason: { start: 152, end: 212 }, description: 'Roses in the valleys of Kashmir bloom in summer.' },
+            { name: 'tulip', bloomingSeason: { start: 91, end: 120 }, description: 'Asia\'s largest tulip garden in Srinagar is a spring spectacle.' },
+            { name: 'saffron', bloomingSeason: { start: 288, end: 318 }, description: 'Famous saffron fields of Pampore bloom in late autumn.' },
+            { name: 'iris', bloomingSeason: { start: 121, end: 151 }, description: 'Wild irises appear in late spring.' },
           ]
         },
         { 
           id: 'kerala', name: 'Kerala', lat: 10.8505, lng: 76.2711,
           flowers: [
-            { name: 'lotus', bloomingSeason: 'Year-round', description: 'Lotus flowers in Kerala\'s backwaters.' },
-            { name: 'marigold', bloomingSeason: { start: 240, end: 330 }, description: 'Fields of marigolds during Onam festival.' },
-            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Common hibiscus flowers in household gardens.' },
+            { name: 'lotus', bloomingSeason: { start: 181, end: 273 }, description: 'Lotus flowers bloom profusely in Kerala\'s backwaters during the monsoon.' },
+            { name: 'marigold', bloomingSeason: { start: 244, end: 334 }, description: 'Fields of marigolds are prepared for the autumn Onam festival.' },
+            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Common hibiscus flowers in household gardens bloom all year, but peak in summer.' },
+            { name: 'orchid', bloomingSeason: { start: 121, end: 212 }, description: 'Monsoon season brings out the wild orchids.' },
           ]
         },
         { 
           id: 'maharashtra', name: 'Maharashtra', lat: 19.7515, lng: 75.7139,
           flowers: [
-            { name: 'marigold', bloomingSeason: { start: 274, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
+            { name: 'marigold', bloomingSeason: { start: 305, end: 365 }, description: 'Bright marigolds are culturally significant and bloom in winter.' },
+            { name: 'gulmohar', bloomingSeason: { start: 121, end: 181 }, description: 'The hot summers bring out the fiery Gulmohar blooms.' },
           ]
         },
         { 
           id: 'west-bengal', name: 'West Bengal', lat: 22.5726, lng: 88.3639,
           flowers: [
-            { name: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers.' },
+            { name: 'champa', bloomingSeason: { start: 152, end: 243 }, description: 'The intensely fragrant Champa (Plumeria) flowers during summer.' },
+            { name: 'shiuli', bloomingSeason: { start: 274, end: 304 }, description: 'Shiuli (Night-flowering Jasmine) is a symbol of autumn and Durga Puja.' },
           ]
         },
       ]
@@ -69,17 +75,19 @@ export const locationsData = {
         { 
           id: 'tokyo', name: 'Tokyo', lat: 35.6762, lng: 139.6503,
           flowers: [
-            { name: 'cherry', bloomingSeason: { start: 75, end: 105 }, description: 'Cherry blossoms (Sakura) in Tokyo parks.' },
-            { name: 'azalea', bloomingSeason: { start: 105, end: 135 }, description: 'Vibrant azaleas at Nezu Shrine.' },
-            { name: 'iris', bloomingSeason: { start: 152, end: 181 }, description: 'Japanese irises at Meiji Jingu.' },
+            { name: 'cherry', bloomingSeason: { start: 80, end: 95 }, description: 'Iconic Cherry blossoms (Sakura) have a short and beautiful spring bloom.' },
+            { name: 'azalea', bloomingSeason: { start: 105, end: 135 }, description: 'Vibrant azaleas follow the cherry blossoms in late spring.' },
+            { name: 'iris', bloomingSeason: { start: 152, end: 181 }, description: 'Japanese irises at Meiji Jingu are a highlight of early summer.' },
+            { name: 'hibiscus', bloomingSeason: { start: 182, end: 243 }, description: 'Hibiscus blooms in the peak of summer.' },
           ]
         },
         { 
           id: 'kyoto', name: 'Kyoto', lat: 35.0116, lng: 135.7681,
           flowers: [
-            { name: 'cherry', bloomingSeason: { start: 80, end: 100 }, description: 'Sakura at historic temples.' },
-            { name: 'peony', bloomingSeason: { start: 121, end: 151 }, description: 'Peonies in temple gardens.' },
-            { name: 'lotus', bloomingSeason: { start: 196, end: 227 }, description: 'Lotus ponds in full bloom.' },
+            { name: 'cherry', bloomingSeason: { start: 85, end: 100 }, description: 'Sakura at historic temples, slightly later than Tokyo.' },
+            { name: 'peony', bloomingSeason: { start: 110, end: 140 }, description: 'Peonies in temple gardens are a late spring treasure.' },
+            { name: 'lotus', bloomingSeason: { start: 196, end: 227 }, description: 'Lotus ponds are in full bloom during the hot summer.' },
+            { name: 'maple', bloomingSeason: { start: 305, end: 334 }, description: 'While not a flower, the autumn colors of maple leaves (Momiji) are a major event.' },
           ]
         },
       ]
@@ -90,9 +98,10 @@ export const locationsData = {
         { 
           id: 'amsterdam', name: 'Amsterdam', lat: 52.3676, lng: 4.9041,
           flowers: [
-            { name: 'tulip', bloomingSeason: { start: 91, end: 135 }, description: 'Vibrant tulip fields near Amsterdam.' },
-            { name: 'daffodil', bloomingSeason: { start: 75, end: 105 }, description: 'Early spring daffodils.' },
-            { name: 'hyacinth', bloomingSeason: { start: 91, end: 120 }, description: 'Fragrant hyacinths in Keukenhof.' },
+            { name: 'tulip', bloomingSeason: { start: 100, end: 120 }, description: 'Vibrant tulip fields near Amsterdam are the main attraction of mid-spring.' },
+            { name: 'daffodil', bloomingSeason: { start: 75, end: 105 }, description: 'Early spring daffodils signal the end of winter.' },
+            { name: 'hyacinth', bloomingSeason: { start: 91, end: 120 }, description: 'Fragrant hyacinths in Keukenhof bloom alongside tulips.' },
+            { name: 'dahlia', bloomingSeason: { start: 213, end: 273 }, description: 'Dahlias provide spectacular color in late summer and autumn.' },
           ]
         },
       ]
@@ -103,17 +112,19 @@ export const locationsData = {
         { 
           id: 'california', name: 'California', lat: 36.7783, lng: -119.4179,
           flowers: [
-            { name: 'sunflower', bloomingSeason: { start: 182, end: 243 }, description: 'Sunflower fields of California.' },
-            { name: 'poppy', bloomingSeason: { start: 75, end: 135 }, description: 'California poppies during the superbloom.' },
-            { name: 'jacaranda', bloomingSeason: { start: 135, end: 181 }, description: 'Jacaranda trees in Southern California.' },
+            { name: 'sunflower', bloomingSeason: { start: 182, end: 227 }, description: 'Sunflower fields of California bloom under the summer sun.' },
+            { name: 'poppy', bloomingSeason: { start: 75, end: 120 }, description: 'California poppies create a "superbloom" in rainy springs.' },
+            { name: 'jacaranda', bloomingSeason: { start: 135, end: 181 }, description: 'Jacaranda trees create purple carpets in Southern California in late spring.' },
+            { name: 'dahlia', bloomingSeason: { start: 244, end: 304 }, description: 'Dahlias are a popular autumn flower in Californian gardens.' },
           ]
         },
         { 
           id: 'hawaii', name: 'Hawaii', lat: 19.8968, lng: -155.5828,
           flowers: [
-            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms.' },
-            { name: 'plumeria', bloomingSeason: 'Year-round', description: 'Fragrant Plumeria used in leis.' },
-            { name: 'orchid', bloomingSeason: 'Year-round', description: 'A wide variety of orchids bloom all year.' },
+            { name: 'hibiscus', bloomingSeason: 'Year-round', description: 'Year-round hibiscus blooms are a symbol of Hawaii.' },
+            { name: 'plumeria', bloomingSeason: 'Year-round', description: 'Fragrant Plumeria used in leis bloom all year, peaking in spring and summer.' },
+            { name: 'orchid', bloomingSeason: 'Year-round', description: 'A wide variety of orchids bloom all year in the tropical climate.' },
+            { name: 'bougainvillea', bloomingSeason: 'Year-round', description: 'Bright bougainvillea is a constant presence.' },
           ]
         },
       ]
@@ -125,7 +136,7 @@ export const locationsData = {
           id: 'amazonas', name: 'Amazonas', lat: -3.4168, lng: -65.8561,
           flowers: [
             { name: 'lily', bloomingSeason: 'Year-round', description: 'Giant water lilies (Victoria amazonica) in the Amazon River.' },
-            { name: 'orchid', bloomingSeason: 'Year-round', description: 'Countless species of wild orchids.' },
+            { name: 'orchid', bloomingSeason: 'Year-round', description: 'Countless species of wild orchids bloom throughout the year.' },
           ]
         },
       ]
@@ -136,8 +147,9 @@ export const locationsData = {
         { 
           id: 'cape-town', name: 'Cape Town', lat: -33.9249, lng: 18.4241,
           flowers: [
-            { name: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse and unique fynbos biome of the Western Cape.' },
-            { name: 'protea', bloomingSeason: { start: 136, end: 273 }, description: 'The King Protea, South Africa\'s national flower.' },
+            { name: 'fynbos', bloomingSeason: { start: 227, end: 300 }, description: 'The diverse fynbos biome of the Western Cape has its peak bloom in their spring (our autumn).' },
+            { name: 'protea', bloomingSeason: { start: 136, end: 273 }, description: 'The King Protea, South Africa\'s national flower, has a long blooming season through their winter.' },
+            { name: 'jacaranda', bloomingSeason: { start: 274, end: 334 }, description: 'Jacarandas create a purple spectacle in Pretoria and Johannesburg in their springtime.' },
           ]
         },
       ]
@@ -148,8 +160,9 @@ export const locationsData = {
         { 
           id: 'western-australia', name: 'Western Australia', lat: -31.9505, lng: 115.8605,
           flowers: [
-            { name: 'sunflower', bloomingSeason: { start: 244, end: 334 }, description: 'Famous wildflower carpets of Western Australia.' },
-            { name: 'kangaroo-paw', bloomingSeason: { start: 258, end: 345 }, description: 'Unique Kangaroo Paw flowers.' },
+            { name: 'wattle', bloomingSeason: { start: 213, end: 273 }, description: 'Golden Wattle, Australia\'s floral emblem, signals the start of their spring.' },
+            { name: 'kangaroo-paw', bloomingSeason: { start: 258, end: 345 }, description: 'Unique Kangaroo Paw flowers bloom through their spring and early summer.' },
+            { name: 'jacaranda', bloomingSeason: { start: 305, end: 334 }, description: 'Jacarandas also bloom profusely in Australian cities in late spring.' },
           ]
         },
       ]
@@ -160,8 +173,9 @@ export const locationsData = {
         { 
           id: 'provence', name: 'Provence', lat: 43.9352, lng: 5.4676,
           flowers: [
-            { name: 'lavender', bloomingSeason: { start: 166, end: 227 }, description: 'Iconic lavender fields of Provence.' },
-            { name: 'sunflower', bloomingSeason: { start: 181, end: 243 }, description: 'Sunflowers turning their heads to the sun.' },
+            { name: 'lavender', bloomingSeason: { start: 166, end: 212 }, description: 'Iconic lavender fields of Provence are a mid-summer attraction.' },
+            { name: 'sunflower', bloomingSeason: { start: 181, end: 243 }, description: 'Sunflowers turn their heads to the sun throughout the summer.' },
+            { name: 'poppy', bloomingSeason: { start: 121, end: 151 }, description: 'Red poppies often dot the countryside in late spring.' },
           ]
         },
       ]
@@ -172,8 +186,9 @@ export const locationsData = {
         { 
           id: 'luoyang', name: 'Luoyang', lat: 34.6134, lng: 112.4536,
           flowers: [
-            { name: 'peony', bloomingSeason: { start: 100, end: 130 }, description: 'Luoyang is famous as the "City of Peonies".' },
-            { name: 'lotus', bloomingSeason: { start: 152, end: 243 }, description: 'Lotus flowers in summer ponds.' },
+            { name: 'peony', bloomingSeason: { start: 100, end: 130 }, description: 'Luoyang is famous as the "City of Peonies" during its spring festival.' },
+            { name: 'lotus', bloomingSeason: { start: 152, end: 243 }, description: 'Lotus flowers in summer ponds are a classic sight.' },
+            { name: 'chrysanthemum', bloomingSeason: { start: 274, end: 334 }, description: 'Chrysanthemums are highly celebrated in Chinese culture during autumn.' },
           ]
         },
       ]
