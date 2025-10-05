@@ -5,7 +5,8 @@ import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { Loader2, Wand2, Thermometer, MapPin, Leaf, FlaskConical } from 'lucide-react';
+import { Loader2, Wand2, Thermometer, MapPin, Leaf, FlaskConical, Info } from 'lucide-react';
+import { cn } from '@/lib/utils';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -21,7 +22,6 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { whatIfScenario, WhatIfScenarioInput, WhatIfScenarioOutput } from '@/ai/flows/what-if-scenario';
-import { cn } from '@/lib/utils';
 
 const locations = [
   { name: 'Kyoto, Japan', confidence: 'High' },
@@ -68,9 +68,13 @@ export default function SimulatorPage() {
     setError(null);
     try {
       const response = await whatIfScenario(values);
-      setResult(response);
+      if (response.failureReason) {
+        setError(response.failureReason);
+      } else {
+        setResult(response);
+      }
     } catch (e) {
-      setError('An error occurred while running the simulation. This can happen with low-confidence parameters or if the AI determines the scenario is too unlikely. Please try a different combination.');
+      setError('An unexpected error occurred while running the simulation. Please try again.');
       console.error(e);
     } finally {
       setLoading(false);
@@ -205,9 +209,12 @@ export default function SimulatorPage() {
 
         {error && (
             <Card className="border-destructive bg-destructive/10">
-                <CardHeader>
-                    <CardTitle className="text-destructive">Simulation Failed</CardTitle>
-                     <CardDescription className="text-destructive/80">{error}</CardDescription>
+                <CardHeader className="flex flex-row items-start gap-4">
+                    <Info className="w-6 h-6 text-destructive mt-1" />
+                    <div>
+                        <CardTitle className="text-destructive">Analysis Unavailable</CardTitle>
+                         <CardDescription className="text-destructive/90">{error}</CardDescription>
+                    </div>
                 </CardHeader>
             </Card>
         )}
@@ -242,7 +249,7 @@ export default function SimulatorPage() {
               </div>
 
               <div className="text-sm text-muted-foreground pt-2">
-                Confidence: <span className="font-semibold text-foreground">{(result.confidence * 100).toFixed(0)}%</span>
+                Confidence: <span className="font-semibold text-foreground">{(result.confidence! * 100).toFixed(0)}%</span>
               </div>
             </CardContent>
           </Card>
