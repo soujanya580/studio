@@ -24,8 +24,8 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         tulip: '🌷',
         sunflower: '🌻',
         cherry: '🌸',
-        lotus: '🪷',
-        lavender: '🌸',
+        lotus: '💮',
+        lavender: '💐',
         jasmine: '🌼',
         marigold: '🏵️',
         champa: '🌼',
@@ -39,9 +39,24 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
         plumeria: '🌼',
         dahlia: '🌸',
         zinnia: '🌸',
+        saffron: '🏵️',
+        'flame-of-the-forest': '🔥',
+        'night-flowering-jasmine': '🌃',
+        azalea: '🌸',
+        iris: '💮',
+        daffodil: '🌷',
+        hyacinth: '💐',
+        poppy: '🌹',
+        protea: '🏵️',
+        'kangaroo-paw': '🐾',
         default: '🌸'
     };
-    const emoji = flowerEmojis[flowerType] || flowerEmojis.default;
+
+    let emoji = flowerEmojis[flowerType.toLowerCase().replace(/ /g, '-')] || flowerEmojis.default;
+    
+    if (status === 'dormant') {
+        emoji = '🥀';
+    }
 
     return new L.DivIcon({
         html: `<div class="${animationClass}">${emoji}</div>`,
@@ -51,13 +66,14 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
 }
 
 const getBloomStatus = (season: { start: number, end: number } | 'Year-round', year: number): 'blooming' | 'budding' | 'dormant' => {
+  // Use a fixed date within the year for consistent day of year calculation.
+  // Using today's month and day but in the selected year.
+  const today = new Date();
+  const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
+  
   if (season === 'Year-round') {
     return 'blooming';
   }
-
-  // Use a fixed date within the year (e.g., today's month and day, but in the selected year) to get a consistent day of year.
-  const today = new Date();
-  const currentDay = getDayOfYear(new Date(year, today.getMonth(), today.getDate()));
 
   const buddingPeriod = 15;
 
@@ -164,7 +180,7 @@ export default function FlowerMap() {
     switch (status) {
       case 'blooming': return `${bloomIntensityText} Bloom 🌸`
       case 'budding': return 'Starting to Bloom 🌱'
-      case 'dormant': return 'Resting Season 🍂'
+      case 'dormant': return 'Resting Season 🥀'
       default: return 'Unknown Status'
     }
   }
@@ -205,21 +221,32 @@ export default function FlowerMap() {
         const stateMatch = selectedState === 'all' || selectedState === state.id;
         return countryMatch && stateMatch;
     })
-    .flatMap(state => state.flowers.map(flower => {
+    .flatMap((state, stateIndex) => {
         const yearData = bloomData.find(d => d.region.includes(state.name));
-        const currentStatus = getBloomStatus(flower.bloomingSeason, selectedYear);
-        return {
-            ...state,
-            id: `${state.id}-${flower.name}`,
-            flower: flower.name,
-            bloomingSeason: flower.bloomingSeason,
-            description: flower.description,
-            lat: state.lat + (Math.random() - 0.5) * 0.1, // Offset to avoid overlap
-            lng: state.lng + (Math.random() - 0.5) * 0.1, // Offset to avoid overlap
-            bloom_intensity: yearData?.bloom_intensity,
-            currentStatus: currentStatus,
-        };
-    }));
+        const flowersInState = state.flowers.length;
+
+        return state.flowers.map((flower, flowerIndex) => {
+            const currentStatus = getBloomStatus(flower.bloomingSeason, selectedYear);
+            
+            // Spiral positioning logic
+            const angle = (flowerIndex / flowersInState) * 2 * Math.PI;
+            const radius = 0.05 + Math.sqrt(flowerIndex) * 0.03; // Adjust radius for spacing
+            const latOffset = radius * Math.cos(angle);
+            const lngOffset = radius * Math.sin(angle);
+
+            return {
+                ...state,
+                id: `${state.id}-${flower.name}`,
+                flower: flower.name,
+                bloomingSeason: flower.bloomingSeason,
+                description: flower.description,
+                lat: state.lat + latOffset,
+                lng: state.lng + lngOffset,
+                bloom_intensity: yearData?.bloom_intensity,
+                currentStatus: currentStatus,
+            };
+        });
+    });
 
   const yearIndex = MOCK_YEARS.indexOf(selectedYear);
 
