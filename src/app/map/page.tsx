@@ -35,7 +35,7 @@ const createFlowerIcon = (status: 'blooming' | 'dormant' | 'budding', flowerType
       default: '🌼'
     };
 
-  const animationClass = status === 'blooming' ? 'animate-blink-normal' : '';
+  const animationClass = status === 'blooming' ? 'blinking-flower' : '';
 
 
   return new L.DivIcon({
@@ -210,7 +210,6 @@ export default function FlowerMap() {
     .map(state => {
       const yearData = bloomData.find(d => d.region.includes(state.name));
       const currentStatus = getBloomStatus(state.bloomingSeason, selectedYear);
-      const animationClass = currentStatus === 'blooming' ? 'animate-blink-high' : '';
 
       return {
         ...state,
@@ -218,7 +217,6 @@ export default function FlowerMap() {
         lng: yearData?.lng || state.lng,
         bloom_intensity: yearData?.bloom_intensity,
         currentStatus: currentStatus,
-        animationClass: animationClass
       };
     });
 

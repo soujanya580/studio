@@ -123,28 +123,24 @@
     .text-yellow-500 { @apply text-accent; }
 }
 
-@keyframes blink-early {
-  0%, 100% { color: hsl(50 90% 60%); filter: drop-shadow(0 0 8px hsl(50 90% 60%)); }
-  50% { color: hsl(50 90% 80%); filter: drop-shadow(0 0 16px hsl(50 90% 80%)); }
-}
-@keyframes blink-normal {
-  0%, 100% { color: hsl(330 90% 70%); filter: drop-shadow(0 0 6px hsl(330 90% 70%)); }
-  50% { color: hsl(330 90% 85%); filter: drop-shadow(0 0 12px hsl(330 90% 85%)); }
-}
-@keyframes blink-high {
-  0%, 100% { color: hsl(var(--primary)); filter: drop-shadow(0 0 5px hsl(var(--primary))); }
-  50% { color: hsl(var(--primary) / 0.8); filter: drop-shadow(0 0 10px hsl(var(--primary))); }
+@keyframes bloom {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.5));
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+    filter: drop-shadow(0 0 8px hsl(var(--primary)));
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.7;
+    filter: drop-shadow(0 0 2px hsl(var(--primary) / 0.5));
+  }
 }
 
-.animate-blink-early {
-  animation: blink-early 2s infinite, bloom 1s ease-out;
-}
-.animate-blink-normal {
-  animation: blink-normal 1.5s infinite, bloom 1s ease-out;
-}
-.animate-blink-high {
-  animation: blink-high 1s infinite, bloom 1s ease-out;
-}
 
 /* Custom flower marker styles */
 .flower-marker {
